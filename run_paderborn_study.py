@@ -37,7 +37,8 @@ from common import set_seed, make_loaders, train_model, predict_logits, adapt_ba
 from models import Baseline1DCNN, WideKernelCNN, PhysicsAugmentedCalibratedCNN, SpectrogramResNet
 from kinematic_features import kinematic_features, PADERBORN_ORDERS
 from preprocess_paderborn import PROCESSED_DIR, FS
-from run_robustness_study import (REGIMES, METRICS, TEST_SNR_DB, CLASSICAL, ADABN, CONTRASTS, test_conditions,
+from run_robustness_study import (REGIMES, METRICS, TEST_SNR_DB, CLASSICAL, ADABN, CONTRASTS, shares_weights,
+                                  test_conditions,
                                   impair_fixed, spectral_features, train_rf, score, contrast_rows)
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -71,6 +72,11 @@ MODEL_SPECS = {
     "kin": ("Kinematic envelope features + Random Forest", None),
     "resnet2d": ("Pre-trained ResNet-18 on spectrograms", lambda: SpectrogramResNet(1, 3)),
     "wdcnn_adabn": ("WDCNN-style CNN + AdaBN", lambda: WideKernelCNN(1, 3, input_length=WINDOW)),
+    "baseline_adabn": ("Standard 1D-CNN + AdaBN", lambda: Baseline1DCNN(1, 3)),
+    "baseline_hp_adabn": ("Standard 1D-CNN + fixed filter + AdaBN", lambda: Baseline1DCNN(1, 3, highpass_input=True)),
+    "no_residual_adabn": ("PAC w/o fixed filter + AdaBN",
+                          lambda: PhysicsAugmentedCalibratedCNN(1, 3, use_residual_filter=False)),
+    "physics_adabn": ("PAC-1DCNN (full) + AdaBN", lambda: PhysicsAugmentedCalibratedCNN(1, 3)),
 }
 
 
@@ -179,6 +185,8 @@ def run_protocol(protocol, seeds, epochs, regimes, model_keys, settings, resume,
         for regime in regimes:
             for seed in seeds:
                 for key in nn_keys:
+                    if shares_weights(key, nn_keys):
+                        continue
                     set_seed(seed)
                     loader, _ = make_loaders(X_tr, y_tr, X_tr[:1], y_tr[:1], seed)
                     trained[(regime, seed, key)] = train_model(MODEL_SPECS[key][1](), loader, None, y_tr,
@@ -186,6 +194,9 @@ def run_protocol(protocol, seeds, epochs, regimes, model_keys, settings, resume,
                                                                impairments=REGIMES[regime], seed=seed,
                                                                on_epoch_end=epoch_logger(
                                                                    f"{key} {regime} seed {seed}", epochs))
+                for key in nn_keys:
+                    if shares_weights(key, nn_keys):
+                        trained[(regime, seed, key)] = trained[(regime, seed, ADABN[key])]
                 n_done += 1
                 eta = (time.time() - t0) / n_done * (n_total - n_done) / 60
                 print(f"  trained {regime} seed {seed} ({n_done}/{n_total}) | ETA {eta:.0f} min", flush=True)
@@ -256,7 +267,8 @@ def plot(all_results):
     colors = {"baseline": "#64748b", "baseline_hp": "#38bdf8", "no_residual": "#ef4444",
               "physics": "#059669", "wdcnn": "#a855f7", "rf": "#f59e0b",
               "baseline_lhp": "#1d4ed8", "no_dual": "#84cc16", "kin": "#b45309",
-              "resnet2d": "#0f766e", "wdcnn_adabn": "#db2777"}
+              "resnet2d": "#0f766e", "wdcnn_adabn": "#db2777", "baseline_adabn": "#334155",
+              "baseline_hp_adabn": "#0369a1", "no_residual_adabn": "#991b1b", "physics_adabn": "#065f46"}
     panels = [(p, reg) for p, (res, _) in all_results.items() for reg in res["header"]["regimes"]]
     fig, axes = plt.subplots(len(panels), len(NOISE_SPECTRA), figsize=(16, 4.2 * len(panels)), squeeze=False)
     x_labels = ["clean"] + [f"{s:g}" for s in TEST_SNR_DB]
@@ -296,7 +308,8 @@ def write_report(all_results):
                 "training (healthy bearings included). Noise conditions add only coloured noise; "
                 "`drift+spikes` adds only drift and spikes. Paired Wilcoxon signed-rank tests over (fold, seed) "
                 "pairs, Holm-corrected over all contrasts × conditions within each protocol, training regime and "
-                "contrast family (primary: Q1-Q4; secondary: S1-S3 and tertiary: T1-T2, the added models). "
+                "contrast family (primary: Q1-Q4; secondary: S1-S3 and tertiary: T1-T2, the added models; "
+                "adabn: A1-A4, AdaBN on the other batch-norm networks). "
                 "`meas. acc.` = accuracy per 4-s measurement (mean of window probabilities).\n\n")
         for protocol, (res, models) in all_results.items():
             h = res["header"]

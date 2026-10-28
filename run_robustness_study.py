@@ -29,8 +29,12 @@ Tertiary questions (models added after those, a third Holm family):
       benchmark of Hendriks et al. (MSSP 2022), generalise better than the WDCNN-style CNN?
   T2  Does AdaBN, WDCNN's re-estimation of batch-norm statistics on the unlabelled test
       windows, help the WDCNN-style CNN on unseen defect sizes?
+AdaBN questions (planned in paper/review/ANALYSIS_PLAN_2026-10-28.md before they were run, own family):
+  A1-A4  Does AdaBN help the other batch-norm networks too (standard CNN, CNN + fixed filter,
+         PAC w/o filter, PAC)? An AdaBN model whose base network is in the same run reuses the base's
+         trained weights, so each pair differs only in the test-time batch-norm statistics.
 Paired Wilcoxon tests over (fold, seed) pairs, Holm-corrected within each training
-regime and contrast family (primary Q1-Q4, secondary S1-S3, tertiary T1-T2) over all its
+regime and contrast family (primary Q1-Q4, secondary S1-S3, tertiary T1-T2, adabn A1-A4) over all its
 contrasts and test conditions. --add-models trains only the given models and merges them
 into the saved results (same protocol; the test noise depends only on fold and condition).
 """
@@ -78,9 +82,22 @@ MODEL_SPECS = {
     "kin": ("Kinematic envelope features + Random Forest", None),
     "resnet2d": ("Pre-trained ResNet-18 on spectrograms", lambda: SpectrogramResNet()),
     "wdcnn_adabn": ("WDCNN-style CNN + AdaBN", lambda: WideKernelCNN()),
+    "baseline_adabn": ("Standard 1D-CNN + AdaBN", lambda: Baseline1DCNN()),
+    "baseline_hp_adabn": ("Standard 1D-CNN + fixed filter + AdaBN", lambda: Baseline1DCNN(highpass_input=True)),
+    "no_residual_adabn": ("PAC w/o fixed filter + AdaBN",
+                          lambda: PhysicsAugmentedCalibratedCNN(use_residual_filter=False)),
+    "physics_adabn": ("PAC-1DCNN (full) + AdaBN", lambda: PhysicsAugmentedCalibratedCNN()),
 }
 CLASSICAL = ("rf", "kin")  # feature-based models, trained with train_rf
-ADABN = ("wdcnn_adabn",)   # batch-norm statistics re-estimated on each test condition's windows
+# AdaBN model -> its base network. Batch-norm statistics are re-estimated on each test condition's
+# windows. If the base is in the same run, the AdaBN model shares its trained weights.
+ADABN = {"wdcnn_adabn": "wdcnn", "baseline_adabn": "baseline", "baseline_hp_adabn": "baseline_hp",
+         "no_residual_adabn": "no_residual", "physics_adabn": "physics"}
+
+
+def shares_weights(key, nn_keys):
+    """True for an AdaBN model whose base network is trained in the same run."""
+    return ADABN.get(key) in nn_keys
 # (a, b, question, family): effect = mean(a - b); positive = a better. Holm runs per regime and family.
 CONTRASTS = [
     ("baseline_hp", "baseline", "Q1 filter at baseline capacity", "primary"),
@@ -93,6 +110,10 @@ CONTRASTS = [
     ("kin", "rf", "S3 kinematic vs spectral features", "secondary"),
     ("resnet2d", "wdcnn", "T1 pre-trained 2D ResNet vs WDCNN-style", "tertiary"),
     ("wdcnn_adabn", "wdcnn", "T2 AdaBN vs WDCNN-style", "tertiary"),
+    ("baseline_adabn", "baseline", "A1 AdaBN vs standard CNN", "adabn"),
+    ("baseline_hp_adabn", "baseline_hp", "A2 AdaBN vs CNN + fixed filter", "adabn"),
+    ("no_residual_adabn", "no_residual", "A3 AdaBN vs PAC w/o filter", "adabn"),
+    ("physics_adabn", "physics", "A4 AdaBN vs PAC", "adabn"),
 ]
 METRICS = ["macro_f1", "accuracy", "false_alarm_rate", "missed_fault_rate", "ece"]
 # Plus the mean F1 of the three fault classes: the healthy class leaks through the time split (one healthy bearing)
@@ -229,6 +250,9 @@ def run(seeds, epochs, regimes, model_keys, folds=FAULT_SIZES, resume=False, add
         for regime in regimes:
             for seed in seeds:
                 for key in nn_keys:
+                    if shares_weights(key, nn_keys):
+                        done += 1
+                        continue
                     set_seed(seed)
                     loader, _ = make_loaders(X_tr, y_tr, X_tr[:1], y_tr[:1], seed)
                     trained[(regime, seed, key)] = train_model(MODEL_SPECS[key][1](), loader, None, y_tr,
@@ -240,6 +264,9 @@ def run(seeds, epochs, regimes, model_keys, folds=FAULT_SIZES, resume=False, add
                     eta = (time.time() - t0) / done * (total - done) / 60
                     print(f"[{done}/{total}] {held_out:02d} {regime:<7} seed {seed} {key:<12} trained | "
                           f"ETA {eta:.0f} min", flush=True)
+                for key in nn_keys:
+                    if shares_weights(key, nn_keys):
+                        trained[(regime, seed, key)] = trained[(regime, seed, ADABN[key])]
 
         classical = [k for k in CLASSICAL if k in model_keys]
         records = {(r, s, k): {"held_out_size": held_out, "regime": r, "seed": s, "model": k, "test": {}}
@@ -341,7 +368,8 @@ def plot(summary, regimes, models, conds):
     colors = {"baseline": "#64748b", "baseline_hp": "#38bdf8", "no_residual": "#ef4444",
               "physics": "#059669", "wdcnn": "#a855f7", "rf": "#f59e0b",
               "baseline_lhp": "#1d4ed8", "no_dual": "#84cc16", "kin": "#b45309",
-              "resnet2d": "#0f766e", "wdcnn_adabn": "#db2777"}
+              "resnet2d": "#0f766e", "wdcnn_adabn": "#db2777", "baseline_adabn": "#334155",
+              "baseline_hp_adabn": "#0369a1", "no_residual_adabn": "#991b1b", "physics_adabn": "#065f46"}
     fig, axes = plt.subplots(len(regimes), len(NOISE_SPECTRA), figsize=(16, 4.3 * len(regimes)), squeeze=False)
     x_labels = ["clean"] + [f"{s:g}" for s in TEST_SNR_DB]
     for i, regime in enumerate(regimes):
@@ -381,7 +409,8 @@ def write_report(results, summary, regimes, models, conds):
                 f"`drift+spikes` adds only drift and spikes at the test probabilities. "
                 f"Contrasts use a paired Wilcoxon signed-rank test over the {n} (fold, seed) pairs, "
                 f"Holm-corrected over all contrasts × conditions within each training regime and contrast "
-                f"family (primary: Q1-Q4; secondary: S1-S3 and tertiary: T1-T2, the added models).\n\n"
+                f"family (primary: Q1-Q4; secondary: S1-S3 and tertiary: T1-T2, the added models; "
+                f"adabn: A1-A4, AdaBN on the other batch-norm networks).\n\n"
                 f"**Limitation:** CWRU has one healthy bearing, so Normal windows in train and test come from the "
                 f"same recordings (split by time). The WDCNN-style network follows Table 2 of Zhang et al. "
                 f"(2017) except for the input length (1024 samples); with AdaBN it is a separate model (T2).\n\n")
@@ -410,6 +439,8 @@ def write_report(results, summary, regimes, models, conds):
                     cells.append(f"**{cell}**" if r["p_holm"] < 0.05 else cell)
                 f.write(f"| {label} ({family}): {a} − {b} | " + " | ".join(cells) + " |\n")
             f.write("\nCell = mean difference (runs where a > b / total).\n\n")
+            if "physics" not in models:
+                continue
             f.write("### Per-class recall at clean / lowpass@0dB (PAC-1DCNN)\n\n")
             for c in ("clean", "lowpass@0dB"):
                 rec = np.mean([r["test"][c]["recall_per_class"] for r in results["runs"]

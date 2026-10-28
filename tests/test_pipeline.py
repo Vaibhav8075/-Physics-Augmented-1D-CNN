@@ -296,6 +296,20 @@ def test_adabn_re_estimates_batchnorm_statistics_only():
     assert not adapted.training and not first_bn.training
 
 
+def test_adabn_models_match_their_base_networks():
+    import run_paderborn_study as pu
+    import run_robustness_study as cw
+    for specs in (cw.MODEL_SPECS, pu.MODEL_SPECS):
+        for key, base in cw.ADABN.items():
+            a, b = specs[key][1](), specs[base][1]()
+            assert type(a) is type(b) and a.state_dict().keys() == b.state_dict().keys()
+    assert cw.shares_weights("physics_adabn", ["physics", "physics_adabn"])
+    assert not cw.shares_weights("physics_adabn", ["physics_adabn"])  # trained on its own when its base is absent
+    assert not cw.shares_weights("physics", ["physics", "physics_adabn"])
+    families = {f for a, b, _, f in cw.CONTRASTS if a in cw.ADABN and b == cw.ADABN[a]}
+    assert families == {"tertiary", "adabn"}
+
+
 def test_paderborn_folds_separate_physical_bearings():
     from run_paderborn_study import folds_for, label_of
     cv = folds_for("real_cv")
