@@ -16,6 +16,9 @@ if CWRU_VARIANT not in ("", "sharp"):
 if CWRU_VARIANT:
     PROCESSED_DIR = os.path.join(PROCESSED_DIR, CWRU_VARIANT)
     RESULTS_DIR = os.path.join(RESULTS_DIR, f"sensitivity_{CWRU_VARIANT}")
+# PAC_RESULTS_DIR sends a run's results to its own folder, so several studies (for example one per
+# Paderborn operating setting) can run side by side without overwriting each other or the main results.
+RESULTS_DIR = os.environ.get("PAC_RESULTS_DIR", RESULTS_DIR)
 SHARP_PASS_HZ = 3900
 SHARP_STOP_HZ = 4000
 
