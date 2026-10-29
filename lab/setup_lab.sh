@@ -35,7 +35,7 @@ python3 preprocess_data.py
 echo "== Paderborn (about 4.8 GB of .rar archives from the Paderborn KAt data center)"
 if ! command -v 7z >/dev/null; then  # standalone 7-Zip for the .rar archives
   mkdir -p "$HOME/.local/opt/7zip"
-  curl -L https://www.7-zip.org/a/7z2409-linux-x64.tar.xz | tar -xJ -C "$HOME/.local/opt/7zip"
+  curl -fL https://github.com/ip7z/7zip/releases/download/24.09/7z2409-linux-x64.tar.xz | tar -xJ -C "$HOME/.local/opt/7zip"
   ln -sf "$HOME/.local/opt/7zip/7zz" "$HOME/.local/bin/7z"
 fi
 python3 download_paderborn.py
