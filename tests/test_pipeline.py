@@ -310,6 +310,37 @@ def test_adabn_models_match_their_base_networks():
     assert families == {"tertiary", "adabn"}
 
 
+def test_tent_adapts_only_batchnorm_affine_parameters_of_a_copy():
+    from common import tent_predict
+    from models import WideKernelCNN
+    torch.manual_seed(0)
+    model = WideKernelCNN().eval()
+    before = {k: v.clone() for k, v in model.state_dict().items()}
+    X = (3.0 + 2.0 * np.random.default_rng(0).standard_normal((300, 2, 1024))).astype(np.float32)
+    probs = tent_predict(model, X, seed=0)
+    for k, v in model.state_dict().items():
+        assert torch.equal(v, before[k])  # the trained model itself is untouched
+    assert all(p.requires_grad for p in model.parameters())
+    assert probs.shape == (300, 4) and np.allclose(probs.sum(1), 1.0, atol=1e-5)
+    assert np.allclose(probs, tent_predict(model, X, seed=0))  # restarts from the trained weights
+    assert not np.allclose(probs, tent_predict(model, X, seed=1))  # the order of the windows matters
+
+
+def test_tent_models_match_their_base_networks():
+    import run_paderborn_study as pu
+    import run_robustness_study as cw
+    for specs in (cw.MODEL_SPECS, pu.MODEL_SPECS):
+        for key, base in cw.TENT.items():
+            a, b = specs[key][1](), specs[base][1]()
+            assert type(a) is type(b) and a.state_dict().keys() == b.state_dict().keys()
+    assert cw.shares_weights("physics_tent", ["physics", "physics_adabn", "physics_tent"])
+    assert not cw.shares_weights("physics_tent", ["physics_tent"])
+    tent = [(a, b) for a, b, _, f in cw.CONTRASTS if f == "tent"]
+    assert sorted(tent) == sorted((k, b + "_adabn") for k, b in cw.TENT.items())
+    base = [(a, b) for a, b, _, f in cw.CONTRASTS if f == "tent-base"]
+    assert sorted(base) == sorted(cw.TENT.items())
+
+
 def test_paderborn_folds_separate_physical_bearings():
     from run_paderborn_study import folds_for, label_of
     cv = folds_for("real_cv")
