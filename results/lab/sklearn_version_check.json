@@ -1,0 +1,26 @@
+[
+ {
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "scipy": "1.17.1",
+  "protocol": "a2r",
+  "setting": "N15_M07_F10",
+  "seed": 0,
+  "regime": "lowpass",
+  "condition": "clean",
+  "kin_macro_f1": 42.996671615144884,
+  "rf_macro_f1": 39.18754914921155
+ },
+ {
+  "sklearn": "1.9.1",
+  "numpy": "2.3.5",
+  "scipy": "1.17.1",
+  "protocol": "a2r",
+  "setting": "N15_M07_F10",
+  "seed": 0,
+  "regime": "lowpass",
+  "condition": "clean",
+  "kin_macro_f1": 46.69623672329165,
+  "rf_macro_f1": 40.10701969333698
+ }
+]

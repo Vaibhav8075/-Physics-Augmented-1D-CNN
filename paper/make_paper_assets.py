@@ -955,6 +955,167 @@ def dataset_numbers():
     put("pu-bearings", len(BEARINGS), "{:d}")
 
 
+# ---------------------------------------------------------------------------
+# Lab workstation runs (paper/review/ANALYSIS_PLAN_2026-10-28.md): AdaBN on every batch-norm network
+# (family adabn) in P2 and at all four Paderborn operating settings, and a reproducibility check of the
+# runs that repeat published experiments on the lab machine.
+LAB = os.path.join("results", "lab")
+PU_SETTINGS = ["N15_M07_F10", "N09_M07_F10", "N15_M01_F10", "N15_M07_F04"]
+LAB_SOURCES = [("fs", "P2", os.path.join(LAB, "cwru", "robustness_metrics.json"))] + [
+    (f"{p.replace('_', '')}-{s}", f"{'P4' if p == 'real_cv' else 'P3'}, {s.replace('_', r'\_')}",
+     os.path.join(LAB, f"pu_{s}", f"paderborn_{p}_metrics.json"))
+    for p in ("real_cv", "a2r") for s in PU_SETTINGS]
+
+
+def lab_adabn():
+    """Table and keys of the adabn family (A1-A4: each batch-norm network with and without AdaBN)."""
+    rows, agg = [], {}
+    for key, label, path in LAB_SOURCES:
+        res = load(path)
+        if res is None:
+            continue
+        regimes = list((res.get("protocol") or res["header"])["regimes"])
+        fam = [r for reg in regimes for r in res["summary"]["contrasts"][reg] if r["family"] == "adabn"]
+        put(f"lab-adabn-ntests-per-regime", len(fam) // len(regimes), "{:d}")
+        cells = []
+        for name, pick in (("m5", lambda c: c.endswith("@-5dB")), ("z", lambda c: c.endswith("@0dB")),
+                           ("clean", lambda c: c == "clean")):
+            sel = [r for r in fam if pick(r["condition"])]
+            better = [r["delta"] for r in sel if r["p_holm"] < 0.05 and r["delta"] > 0]
+            worse = [r["delta"] for r in sel if r["p_holm"] < 0.05 and r["delta"] < 0]
+            proto = key.split("-")[0]
+            a = agg.setdefault((proto, name), {"n": 0, "better": [], "worse": [], "rows_worse": 0, "rows_better": 0})
+            a["n"] += len(sel); a["better"] += better; a["worse"] += worse
+            a["rows_worse"] += bool(worse); a["rows_better"] += bool(better)
+            cell = f"{len(better)}/{len(sel)}"
+            if better:
+                cell += f" ({min(better):.1f}--{max(better):.1f})"
+            if worse:
+                cell += f", worse {len(worse)} ({sgn(min(worse))} to {sgn(max(worse))})" if len(worse) > 1 else f", worse 1 ({sgn(worse[0])})"
+            cells.append(cell)
+        rows.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    if not rows:
+        return
+    write("tab_lab_adabn.tex", "\n".join(rows) + "\n")
+    put("lab-nsettings", len(PU_SETTINGS), "{:d}")
+    for (proto, name), a in agg.items():
+        p = f"lab-adabn-{proto}-{name}"
+        put(f"{p}-ntests", a["n"], "{:d}")
+        put(f"{p}-nbetter", len(a["better"]), "{:d}")
+        put(f"{p}-nworse", len(a["worse"]), "{:d}")
+        put(f"{p}-nsettings-worse", a["rows_worse"], "{:d}")
+        put(f"{p}-nsettings-better", a["rows_better"], "{:d}")
+        if a["better"]:
+            put(f"{p}-gain-min", min(a["better"])); put(f"{p}-gain-max", max(a["better"]))
+        if a["worse"]:
+            put(f"{p}-loss-min", -max(a["worse"])); put(f"{p}-loss-max", -min(a["worse"]))
+
+
+def lab_settings():
+    """Paderborn at the four operating settings: clean scores, primary contrasts, and primary contrasts that
+    are significant in the opposite direction to the published N15_M07_F10 results (the analysis plan's test
+    of whether a conclusion changes)."""
+    SHORT.update({f"{b}_adabn": f"{SHORT[b]}+AdaBN" for b in ("baseline", "baseline_hp", "no_residual", "physics")})
+    rows, above, opp_all, forest_top, filt_sig = [], [], [], 0, 0
+    for p in ("real_cv", "a2r"):
+        pk = p.replace("_", "")
+        chance = float(NUM.get(f"pu-chance-{pk}-f1", "nan"))
+        pub = load(os.path.join("results", f"paderborn_{p}_metrics.json"))
+        ref = {(r["a"], r["b"], r["condition"], reg): r for reg in pub["summary"]["contrasts"]
+               for r in pub["summary"]["contrasts"][reg] if r.get("family", "primary") == "primary" and r["p_holm"] < 0.05}
+        for s in PU_SETTINGS:
+            res = load(os.path.join(LAB, f"pu_{s}", f"paderborn_{p}_metrics.json"))
+            if res is None:
+                return
+            means, con = res["summary"]["means"], res["summary"]["contrasts"]
+            best = {m: max(means[reg][m]["clean"]["macro_f1"]["mean"] for reg in means) for m in means["mixed"]}
+            nets = {m: v for m, v in best.items() if m not in CLASSICAL}
+            top_net = max(nets, key=nets.get)
+            top_forest = max(CLASSICAL, key=best.get)
+            forest_top += best[top_forest] > nets[top_net]
+            above.append(nets[top_net] - chance)
+            prim = [(r, reg) for reg in con for r in con[reg] if r["family"] == "primary"]
+            sig = [(r, reg) for r, reg in prim if r["p_holm"] < 0.05]
+            opp = [(r, reg) for r, reg in sig if (k := (r["a"], r["b"], r["condition"], reg)) in ref
+                   and np.sign(ref[k]["delta"]) != np.sign(r["delta"])]
+            opp_all += [(p, s, r, reg) for r, reg in opp]
+            nf = sum((r["a"], r["b"]) in (("baseline_hp", "baseline"), ("physics", "no_residual")) for r, _ in sig)
+            filt_sig += nf
+            label = f"{'P4' if p == 'real_cv' else 'P3'}, {s.replace('_', r'\_')}"
+            rows.append(f"{label} & {min(nets.values()):.1f}--{nets[top_net]:.1f} ({SHORT[top_net]}) & "
+                        f"{best[top_forest]:.1f} ({SHORT[top_forest]}) & {len(sig)}/{len(prim)} & {nf} & {len(opp)} \\\\")
+            if s != PU_SETTINGS[0]:
+                put(f"lab-{pk}-{s}-nets-max", nets[top_net]); put(f"lab-{pk}-{s}-topnet", SHORT[top_net])
+    write("tab_lab_settings.tex", "\n".join(rows) + "\n")
+    put("lab-above-chance-max", max(above), "{:.0f}")
+    put("lab-forest-top", forest_top, "{:d}"); put("lab-nrows", len(rows), "{:d}")
+    put("lab-filter-nsig", filt_sig, "{:d}")
+    put("lab-opp-n", len(opp_all), "{:d}")
+    if opp_all:
+        pairs = sorted({(r["a"], r["b"], p, s) for p, s, r, _ in opp_all})
+        put("lab-opp-what", "; ".join(f"{SHORT[a]} $-$ {SHORT[b]} in {'P4' if p == 'real_cv' else 'P3'} at "
+                                       f"{s.replace('_', r'\_')}" for a, b, p, s in pairs))
+        conds = sorted({tuple(r["condition"].split("@")) for _, _, r, _ in opp_all}, key=lambda c: (c[0], -float(c[1][:-2])))
+        put("lab-opp-conds", ", ".join(f"{spec} noise at ${snr[:-2]}$\\,dB" for spec, snr in conds))
+        d = [abs(r["delta"]) for *_, r, _ in opp_all]
+        put("lab-opp-min", min(d)); put("lab-opp-max", max(d))
+
+
+def lab_reproducibility():
+    """The lab re-runs of P2, P3 and P4 at N15_M07_F10 against the published (laptop) results."""
+    pairs = [("fs", "robustness_metrics.json", os.path.join(LAB, "cwru", "robustness_metrics.json"))] + [
+        (p.replace("_", ""), f"paderborn_{p}_metrics.json", os.path.join(LAB, "pu_N15_M07_F10", f"paderborn_{p}_metrics.json"))
+        for p in ("real_cv", "a2r")]
+    tot = {"both": 0, "laptop": 0, "lab": 0, "flips": 0, "n": 0}
+    for key, pub_name, lab_path in pairs:
+        pub, lab = load(os.path.join("results", pub_name)), load(lab_path)
+        if pub is None or lab is None:
+            return
+        regimes = list(pub["summary"]["means"])
+        nets, forests = [], []
+        for reg in regimes:
+            mp, ml = pub["summary"]["means"][reg], lab["summary"]["means"][reg]
+            for m in mp:
+                if m not in ml:
+                    continue
+                d = [abs(ml[m][c]["macro_f1"]["mean"] - mp[m][c]["macro_f1"]["mean"]) for c in mp[m]]
+                (forests if m in CLASSICAL else nets).extend(d)
+            cp = {(r["a"], r["b"], r["condition"]): r for r in pub["summary"]["contrasts"][reg]}
+            cl = {(r["a"], r["b"], r["condition"]): r for r in lab["summary"]["contrasts"][reg]}
+            for k in cp.keys() & cl.keys():
+                sp, sl = cp[k]["p_holm"] < 0.05, cl[k]["p_holm"] < 0.05
+                tot["n"] += 1
+                tot["both"] += sp and sl
+                tot["laptop"] += sp and not sl
+                tot["lab"] += sl and not sp
+                tot["flips"] += sp and sl and np.sign(cp[k]["delta"]) != np.sign(cl[k]["delta"])
+        put(f"repro-{key}-nets-mad", float(np.mean(nets)))
+        put(f"repro-{key}-nets-max", float(np.max(nets)))
+        put(f"repro-{key}-forests-mad", float(np.mean(forests)))
+    for k, v in tot.items():
+        put(f"repro-sig-{k}", v, "{:d}")
+    mads = [float(NUM[f"repro-{k}-nets-mad"]) for k, _, _ in pairs]
+    put("repro-nets-mad-min", min(mads)); put("repro-nets-mad-max", max(mads))
+    put("repro-nets-max", max(float(NUM[f"repro-{k}-nets-max"]) for k, _, _ in pairs))
+    # Kin-RF on P3: shift per seed, and the scikit-learn version check behind it
+    pub, lab = load(os.path.join("results", "paderborn_a2r_metrics.json")), load(pairs[2][2])
+    shift = []
+    for reg in pub["header"]["regimes"]:
+        a = {r["seed"]: r["test"]["clean"]["macro_f1"] for r in pub["runs"] if r["model"] == "kin" and r["regime"] == reg}
+        b = {r["seed"]: r["test"]["clean"]["macro_f1"] for r in lab["runs"] if r["model"] == "kin" and r["regime"] == reg}
+        shift += [b[s] - a[s] for s in a]
+    put("repro-a2r-kin-shift-min", min(shift)); put("repro-a2r-kin-shift-max", max(shift))
+    put("repro-a2r-kin-nhigher", sum(s > 0 for s in shift), "{:d}"); put("repro-a2r-kin-nruns", len(shift), "{:d}")
+    check = load(os.path.join(LAB, "sklearn_version_check.json"))
+    if check and len(check) >= 2:
+        old, new = check[0], check[-1]
+        put("sk-old", old["sklearn"]); put("sk-new", new["sklearn"])
+        for side, rec in (("old", old), ("new", new)):
+            put(f"sk-{side}-kin", rec["kin_macro_f1"]); put(f"sk-{side}-rf", rec["rf_macro_f1"])
+        put("sk-lab-kin", next(r["test"]["clean"]["macro_f1"] for r in lab["runs"]
+                               if r["model"] == "kin" and r["regime"] == old["regime"] and r["seed"] == old["seed"]))
+
+
 def write_numbers():
     lines = ["% Generated by paper/make_paper_assets.py -- do not edit by hand.", "\\makeatletter"]
     for k in sorted(NUM):
@@ -990,4 +1151,7 @@ if __name__ == "__main__":
     fold_numbers()
     curve_numbers()
     dataset_numbers()
+    lab_adabn()
+    lab_settings()
+    lab_reproducibility()
     write_numbers()
