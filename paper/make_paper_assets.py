@@ -1011,6 +1011,23 @@ def lab_adabn():
             put(f"{p}-loss-min", -max(a["worse"])); put(f"{p}-loss-max", -min(a["worse"]))
 
 
+def lab_folds():
+    """Fold-level view of the AdaBN gains at -5 dB (fold_level_stats.py run on each lab folder)."""
+    p2 = load(os.path.join(LAB, "cwru", "fold_level_stats.json"))
+    p4 = [load(os.path.join(LAB, f"pu_{s}", "fold_level_stats.json")) for s in PU_SETTINGS]
+    if p2 is None or any(f is None for f in p4):
+        return
+    m5 = lambda rows: [r for r in rows if r["family"] == "adabn" and r["condition"].endswith("@-5dB")]
+    rows2 = m5([r for reg in p2["p2_fault_size"].values() for r in reg])
+    put("lab-fold-p2-m5-n", len(rows2), "{:d}")
+    put("lab-fold-p2-m5-allagree", sum(r["folds_agree"] == r["n_folds"] for r in rows2), "{:d}")
+    rows4 = m5([r for f in p4 for reg in f["p4_real_cv"].values() for r in reg])
+    put("lab-fold-p4-m5-n", len(rows4), "{:d}")
+    put("lab-fold-p4-m5-allagree", sum(r["folds_agree"] == r["n_folds"] for r in rows4), "{:d}")
+    put("lab-fold-p4-m5-nbsig", sum(r["p_nb_holm"] < 0.05 for r in rows4), "{:d}")
+    put("lab-fold-p4-m5-minp", min(r["p_nb"] for r in rows4), "{:.3f}")
+
+
 def lab_settings():
     """Paderborn at the four operating settings: clean scores, primary contrasts, and primary contrasts that
     are significant in the opposite direction to the published N15_M07_F10 results (the analysis plan's test
@@ -1267,6 +1284,7 @@ if __name__ == "__main__":
     curve_numbers()
     dataset_numbers()
     lab_adabn()
+    lab_folds()
     lab_settings()
     lab_reproducibility()
     tuning()
