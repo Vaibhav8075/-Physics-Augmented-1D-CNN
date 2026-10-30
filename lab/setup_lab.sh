@@ -24,7 +24,11 @@ if [ "$DRIVER" -ge 560 ]; then
 else
   pip3 install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
 fi
-pip3 install -r requirements.txt
+# The other libraries at the versions behind the published results: a newer scikit-learn changes the
+# random forests' scores (lab/sklearn_version_check.py). torch and torchvision are installed above.
+mkdir -p "$HOME/.cache"
+grep -v -E '^(torch|torchvision)==' requirements-lock.txt > "$HOME/.cache/pac-requirements-lock.txt"
+pip3 install -r "$HOME/.cache/pac-requirements-lock.txt"
 python3 -c "import torch; assert torch.cuda.is_available(), 'GPU not found'; print('torch', torch.__version__, '|', torch.cuda.get_device_name(0))"
 
 echo "== CWRU (40 recordings from engineering.case.edu)"
