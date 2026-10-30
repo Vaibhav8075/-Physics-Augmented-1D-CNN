@@ -54,3 +54,14 @@ a different recipe may be disadvantaged is replaced by this result.
 
 Small gains from tuning, no change in any conclusion, because the 30-epoch check in the paper already showed the
 shared recipe is not what holds the networks back.
+
+## Outcome (added 30 October 2026, after the run)
+
+Run as planned on the lab workstation on 30 October 2026 (P2 10:05-12:26, P4 10:05-12:56; `results/tuning/`,
+PR #17); nothing in the design was changed. Reported in the paper, Section VI-H. Tuning changed no network
+significantly in P2 or P4, and the tuned networks stay close to chance in P4. One criterion of this plan was
+met: with tuned recipes PAC-1DCNN is significantly better than the standard CNN with unseen defect sizes in one
+of 14 P2 conditions (low-pass noise at 0 dB, +4.6 points, 15/15 runs), as is CNN+HP (+7.9, 13/15). Both margins
+are similar with the default recipe in the same run (+4.6, 13/15 and +9.2, 14/15). As planned, the paper reports
+this in the main text and qualifies its statements that PAC-1DCNN is never significantly better than the
+standard CNN with unseen defect sizes.
