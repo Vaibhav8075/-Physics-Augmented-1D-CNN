@@ -191,6 +191,42 @@ def adapt_batchnorm(model, X, batch_size=256):
     return adapted.eval()
 
 
+def tent_predict(model, X, seed, batch_size=128, lr=1e-3):
+    """
+    TENT (Wang et al., ICLR 2021), following the authors' code: a copy of the trained model normalises
+    with each test batch's own statistics and updates only the batch-norm scale and shift, one Adam step
+    per batch, to lower the mean entropy of its predictions. Adaptation starts afresh for every call (one
+    test condition); the windows X are visited once, in a random order fixed by seed, in ceil(n / batch_size)
+    near-equal batches, and each batch is predicted before its update. Returns softmax probabilities in the
+    order of X; the trained model itself is untouched.
+    """
+    adapted = copy.deepcopy(model).eval()  # the networks have no dropout; only batch norm changes mode
+    adapted.requires_grad_(False)
+    params = []
+    for m in adapted.modules():
+        if isinstance(m, nn.modules.batchnorm._BatchNorm):
+            m.track_running_stats = False
+            m.running_mean = m.running_var = None  # always normalise with the batch's own statistics
+            m.train()
+            m.requires_grad_(True)
+            params += [m.weight, m.bias]
+    optimizer = torch.optim.Adam(params, lr=lr, betas=(0.9, 0.999), weight_decay=0.0)
+    device = next(adapted.parameters()).device
+    order = np.random.default_rng(seed).permutation(len(X))
+    probs = None
+    with torch.enable_grad():
+        for idx in np.array_split(order, int(np.ceil(len(X) / batch_size))):
+            logits, _, _ = adapted(torch.from_numpy(X[idx]).to(device), return_calibrated=False)
+            loss = -(logits.softmax(1) * logits.log_softmax(1)).sum(1).mean()
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+            if probs is None:
+                probs = np.empty((len(X), logits.shape[1]), dtype=np.float32)
+            probs[idx] = logits.detach().softmax(1).cpu().numpy()
+    return probs
+
+
 @torch.no_grad()
 def predict_logits(model, X, calibrated=True, batch_size=256):
     model.eval()

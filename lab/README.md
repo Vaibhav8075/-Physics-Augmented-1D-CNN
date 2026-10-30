@@ -56,3 +56,26 @@ Results go to `results/tuning/{p2,p4}_metrics.json`. Each network trains 3 selec
 final models per fold and seed, roughly six times the network training of one main study per protocol and
 regime; measure the time of the first fold before estimating the rest. When both finish, commit each file
 separately on a branch `results/lab-tuning` and open a pull request into `main`; do not merge it.
+
+## TENT study (planned 30 October 2026)
+
+`paper/review/ANALYSIS_PLAN_2026-10-30_tent.md` fixes the design before the run: the five batch-norm networks
+without adaptation, with AdaBN and with TENT (the three variants of a network share its trained weights), in
+P2 and at all four Paderborn settings. Start only when the GPU is free (`nvidia-smi` shows no other training),
+from the branch that adds TENT:
+
+```bash
+mkdir -p logs
+M="baseline baseline_hp no_residual physics wdcnn"
+M="$M $(for m in $M; do echo -n "${m}_adabn ${m}_tent "; done)"
+PAC_RESULTS_DIR=results/lab_tent/cwru nohup python run_robustness_study.py --models $M > logs/lab_tent_cwru.log 2>&1 &
+for s in N15_M07_F10 N09_M07_F10 N15_M01_F10 N15_M07_F04; do
+  PAC_RESULTS_DIR=results/lab_tent/pu_$s nohup python run_paderborn_study.py --settings $s --models $M \
+    > logs/lab_tent_pu_$s.log 2>&1 &
+done
+```
+
+As for the AdaBN runs, add the Paderborn runs one at a time while GPU memory and RAM stay comfortable. Only the
+five base networks are trained, and TENT adds one pass over each test condition, so each run should take less
+time than the matching lab AdaBN run; measure the first fold before estimating the rest. When all five finish,
+commit each folder separately on a branch `results/lab-tent` and open a pull request into `main`; do not merge it.
