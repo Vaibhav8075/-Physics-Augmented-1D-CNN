@@ -59,3 +59,13 @@ results is reported as a hardware/software reproducibility check, not as a findi
 ## Addenda
 
 (none yet)
+
+## Outcome (added 30 October 2026, after the runs)
+
+The runs were made as planned on 29-30 October 2026 (`results/lab/`, PR #14); no model, setting, seed,
+condition or test was changed. They are reported in the paper, Sections VI-F (experiments A and B, Tables
+XI and XII) and VI-G (the reproducibility check), including the results that do not favour the methods:
+AdaBN lowered clean scores at two P3 settings, and one primary contrast (PAC-1DCNN against Env-RF in P3 at
+N15_M07_F04) is significant in the opposite direction to the published setting. The lab workstation
+installed newer libraries than the laptop; the scikit-learn version changes the random forests' scores
+(`lab/sklearn_version_check.py`), which the paper reports.
