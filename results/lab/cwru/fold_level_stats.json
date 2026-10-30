@@ -1,0 +1,5888 @@
+{
+ "p2_fault_size": {
+  "lowpass": [
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "clean",
+    "delta": 1.0125334328422422,
+    "fold_deltas": [
+     1.232,
+     1.505,
+     0.301
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": 1.5478800651914224,
+    "fold_deltas": [
+     2.196,
+     2.387,
+     0.06
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": 2.916687122644941,
+    "fold_deltas": [
+     1.888,
+     5.91,
+     0.953
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": 5.421079795022533,
+    "fold_deltas": [
+     8.103,
+     8.285,
+     -0.124
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": 7.007790593658122,
+    "fold_deltas": [
+     18.292,
+     0.022,
+     2.71
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": 0.8897296813891818,
+    "fold_deltas": [
+     3.769,
+     -0.944,
+     -0.156
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -3.366380896667932,
+    "fold_deltas": [
+     2.657,
+     -11.117,
+     -1.64
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": -13.186235124326677,
+    "fold_deltas": [
+     -19.779,
+     -11.57,
+     -8.209
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": -3.3398573912815515,
+    "fold_deltas": [
+     -1.778,
+     -3.18,
+     -5.062
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": 1.629015773144341,
+    "fold_deltas": [
+     5.408,
+     -1.523,
+     1.002
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -3.815729266380688,
+    "fold_deltas": [
+     0.035,
+     -12.183,
+     0.701
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": -12.716394134926993,
+    "fold_deltas": [
+     -18.394,
+     -17.61,
+     -2.146
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": -3.035030266066629,
+    "fold_deltas": [
+     1.5,
+     -10.515,
+     -0.09
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": 0.7155013949152339,
+    "fold_deltas": [
+     0.326,
+     1.778,
+     0.042
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -1.1204242964505913,
+    "fold_deltas": [
+     -2.595,
+     -0.448,
+     -0.319
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -0.7018669263916794,
+    "fold_deltas": [
+     -1.624,
+     -0.331,
+     -0.15
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": -0.05419179124729349,
+    "fold_deltas": [
+     -1.753,
+     0.438,
+     1.153
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": -0.13171752399656325,
+    "fold_deltas": [
+     -0.929,
+     1.204,
+     -0.67
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": 1.6929648051349522,
+    "fold_deltas": [
+     5.931,
+     0.0,
+     -0.852
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -1.396402256365948,
+    "fold_deltas": [
+     -3.299,
+     -0.405,
+     -0.485
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -1.4689028278300853,
+    "fold_deltas": [
+     -3.51,
+     -0.834,
+     -0.063
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": -0.5871072626564361,
+    "fold_deltas": [
+     -2.194,
+     1.01,
+     -0.578
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": -0.07425087787253541,
+    "fold_deltas": [
+     -6.059,
+     6.081,
+     -0.245
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -1.3776021660530162,
+    "fold_deltas": [
+     -2.65,
+     -0.855,
+     -0.628
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -1.5326485195126054,
+    "fold_deltas": [
+     -2.079,
+     -1.466,
+     -1.053
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": -1.9280356009575712,
+    "fold_deltas": [
+     -1.17,
+     1.561,
+     -6.176
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": 1.1167107185704364,
+    "fold_deltas": [
+     -1.325,
+     8.916,
+     -4.241
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -1.2066157019590709,
+    "fold_deltas": [
+     -2.822,
+     -0.53,
+     -0.268
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -0.7226560441939043,
+    "fold_deltas": [
+     -1.202,
+     -0.504,
+     -0.462
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -0.019935761006968516,
+    "fold_deltas": [
+     -0.084,
+     -0.082,
+     0.107
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": 0.547052612721366,
+    "fold_deltas": [
+     -1.294,
+     2.151,
+     0.784
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": 1.0549931255419664,
+    "fold_deltas": [
+     -0.483,
+     2.034,
+     1.614
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": 3.9154068037386556,
+    "fold_deltas": [
+     9.161,
+     0.0,
+     2.585
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -0.8342460914752697,
+    "fold_deltas": [
+     -1.828,
+     -0.682,
+     0.006
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -1.8052599484499463,
+    "fold_deltas": [
+     -3.52,
+     -3.242,
+     1.346
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": 3.4796792194061816,
+    "fold_deltas": [
+     2.618,
+     6.325,
+     1.496
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": 7.109512767761548,
+    "fold_deltas": [
+     2.4,
+     11.273,
+     7.655
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -0.948975132571403,
+    "fold_deltas": [
+     -2.367,
+     -0.261,
+     -0.219
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -2.8875912248253,
+    "fold_deltas": [
+     -4.45,
+     -3.249,
+     -0.964
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": 3.0898502827230985,
+    "fold_deltas": [
+     2.56,
+     2.168,
+     4.541
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": 5.094394926461071,
+    "fold_deltas": [
+     -0.836,
+     11.709,
+     4.411
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -0.8812251566422589,
+    "fold_deltas": [
+     -1.614,
+     -0.398,
+     -0.632
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -3.6759254858241897,
+    "fold_deltas": [
+     -6.862,
+     -3.531,
+     -0.635
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -3.3040533960124114,
+    "fold_deltas": [
+     -6.166,
+     -4.192,
+     0.446
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": -8.241791786047825,
+    "fold_deltas": [
+     -6.085,
+     -11.721,
+     -6.919
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": -15.267207332246413,
+    "fold_deltas": [
+     -3.372,
+     -20.861,
+     -21.568
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": -18.544015565738846,
+    "fold_deltas": [
+     -1.815,
+     -22.369,
+     -31.448
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -4.381968640312219,
+    "fold_deltas": [
+     -9.622,
+     -2.518,
+     -1.006
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -2.3365598148498257,
+    "fold_deltas": [
+     -8.943,
+     1.821,
+     0.113
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": -5.670922798168102,
+    "fold_deltas": [
+     -6.12,
+     -6.267,
+     -4.627
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": -7.220098347093817,
+    "fold_deltas": [
+     -24.433,
+     3.459,
+     -0.685
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -4.511685495795528,
+    "fold_deltas": [
+     -10.411,
+     -2.275,
+     -0.848
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -2.9219590777074393,
+    "fold_deltas": [
+     -10.937,
+     0.527,
+     1.644
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": -12.847862045691711,
+    "fold_deltas": [
+     -22.477,
+     -5.418,
+     -10.649
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": -12.57488819509149,
+    "fold_deltas": [
+     -36.385,
+     7.153,
+     -8.493
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -3.691152222682696,
+    "fold_deltas": [
+     -6.18,
+     -4.355,
+     -0.538
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -14.575921029635674,
+    "fold_deltas": [
+     -34.797,
+     -3.994,
+     -4.937
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -12.761250364257947,
+    "fold_deltas": [
+     -32.395,
+     -1.496,
+     -4.393
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": -17.402382045611166,
+    "fold_deltas": [
+     -29.964,
+     -7.88,
+     -14.362
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": -26.818844376701126,
+    "fold_deltas": [
+     -25.598,
+     -19.804,
+     -35.055
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": -36.34232576122252,
+    "fold_deltas": [
+     -30.845,
+     -35.918,
+     -42.264
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -16.51645962715002,
+    "fold_deltas": [
+     -38.728,
+     -1.827,
+     -8.995
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -12.936821321546333,
+    "fold_deltas": [
+     -32.916,
+     5.586,
+     -11.48
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": 6.188707564396988,
+    "fold_deltas": [
+     6.779,
+     3.776,
+     8.011
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": 5.544509586712159,
+    "fold_deltas": [
+     -6.05,
+     20.238,
+     2.446
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -17.426454642830333,
+    "fold_deltas": [
+     -40.528,
+     -1.472,
+     -10.279
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -13.912397298187066,
+    "fold_deltas": [
+     -34.705,
+     5.472,
+     -12.503
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": 1.9396926509003727,
+    "fold_deltas": [
+     -7.034,
+     7.397,
+     5.456
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": 1.0799712137096311,
+    "fold_deltas": [
+     -18.402,
+     27.33,
+     -5.688
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -13.743170391630494,
+    "fold_deltas": [
+     -33.429,
+     -3.459,
+     -4.342
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "clean",
+    "delta": -2.393159091146385,
+    "fold_deltas": [
+     -7.403,
+     -0.445,
+     0.668
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "lowpass@10dB",
+    "delta": -1.3432973198572664,
+    "fold_deltas": [
+     -5.128,
+     -0.248,
+     1.346
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "lowpass@5dB",
+    "delta": 0.6949638398061353,
+    "fold_deltas": [
+     -1.813,
+     1.327,
+     2.572
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "lowpass@0dB",
+    "delta": 0.42402518242648374,
+    "fold_deltas": [
+     1.998,
+     -1.219,
+     0.493
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "lowpass@-5dB",
+    "delta": 0.32726801101144787,
+    "fold_deltas": [
+     0.95,
+     -0.016,
+     0.048
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "white@10dB",
+    "delta": -1.3214149363271066,
+    "fold_deltas": [
+     -5.276,
+     1.226,
+     0.086
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "white@5dB",
+    "delta": 2.5167335129160953,
+    "fold_deltas": [
+     -1.856,
+     8.129,
+     1.277
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "white@0dB",
+    "delta": -2.245748821605749,
+    "fold_deltas": [
+     -11.087,
+     5.7,
+     -1.35
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "white@-5dB",
+    "delta": -0.9751672036076435,
+    "fold_deltas": [
+     -3.465,
+     0.211,
+     0.329
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "highpass@10dB",
+    "delta": -1.4789951469832754,
+    "fold_deltas": [
+     -5.599,
+     1.618,
+     -0.457
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "highpass@5dB",
+    "delta": 1.645467792135295,
+    "fold_deltas": [
+     -4.206,
+     8.584,
+     0.559
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "highpass@0dB",
+    "delta": -1.3652930087562207,
+    "fold_deltas": [
+     -5.669,
+     7.342,
+     -5.768
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "highpass@-5dB",
+    "delta": 1.9156961144554543,
+    "fold_deltas": [
+     -0.266,
+     6.794,
+     -0.781
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "drift+spikes",
+    "delta": -2.1700929471491315,
+    "fold_deltas": [
+     -6.823,
+     -0.537,
+     0.85
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "clean",
+    "delta": 0.7901571412005642,
+    "fold_deltas": [
+     0.006,
+     1.546,
+     0.818
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "lowpass@10dB",
+    "delta": 1.0099500983866179,
+    "fold_deltas": [
+     0.987,
+     1.88,
+     0.163
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "lowpass@5dB",
+    "delta": 3.6136461175432664,
+    "fold_deltas": [
+     2.679,
+     4.802,
+     3.36
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "lowpass@0dB",
+    "delta": 6.647782755926862,
+    "fold_deltas": [
+     8.552,
+     8.32,
+     3.071
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "lowpass@-5dB",
+    "delta": 6.106264509570011,
+    "fold_deltas": [
+     7.811,
+     0.159,
+     10.349
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "white@10dB",
+    "delta": 1.1334288145186235,
+    "fold_deltas": [
+     2.849,
+     0.399,
+     0.152
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "white@5dB",
+    "delta": 1.1787652362193437,
+    "fold_deltas": [
+     4.829,
+     -0.926,
+     -0.367
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "white@0dB",
+    "delta": -18.09133250768428,
+    "fold_deltas": [
+     -27.642,
+     -6.832,
+     -19.8
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "white@-5dB",
+    "delta": -11.272407968606373,
+    "fold_deltas": [
+     -2.25,
+     -17.752,
+     -13.815
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "highpass@10dB",
+    "delta": 1.8941572058535765,
+    "fold_deltas": [
+     4.621,
+     -0.129,
+     1.19
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "highpass@5dB",
+    "delta": 1.6393518044871698,
+    "fold_deltas": [
+     5.334,
+     -0.722,
+     0.306
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "highpass@0dB",
+    "delta": -14.540278577244079,
+    "fold_deltas": [
+     -20.13,
+     -4.687,
+     -18.804
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "highpass@-5dB",
+    "delta": -8.461596121465456,
+    "fold_deltas": [
+     1.961,
+     -24.663,
+     -2.683
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "drift+spikes",
+    "delta": 0.801940137426738,
+    "fold_deltas": [
+     -0.046,
+     1.708,
+     0.743
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "clean",
+    "delta": -10.074180495551966,
+    "fold_deltas": [
+     -30.364,
+     -21.343,
+     21.484
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "lowpass@10dB",
+    "delta": -9.249322966881508,
+    "fold_deltas": [
+     -30.141,
+     -16.782,
+     19.176
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "lowpass@5dB",
+    "delta": -9.550094422223173,
+    "fold_deltas": [
+     -28.036,
+     -12.366,
+     11.752
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "lowpass@0dB",
+    "delta": -10.91858539414679,
+    "fold_deltas": [
+     -17.248,
+     -11.139,
+     -4.369
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "lowpass@-5dB",
+    "delta": -13.98180990345731,
+    "fold_deltas": [
+     -6.265,
+     -25.654,
+     -10.026
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "white@10dB",
+    "delta": -13.11438500010315,
+    "fold_deltas": [
+     -30.708,
+     -22.269,
+     13.633
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "white@5dB",
+    "delta": -16.53103200562027,
+    "fold_deltas": [
+     -26.301,
+     -23.054,
+     -0.238
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "white@0dB",
+    "delta": -4.82685756217483,
+    "fold_deltas": [
+     6.124,
+     -25.633,
+     5.029
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "white@-5dB",
+    "delta": -3.294239808809331,
+    "fold_deltas": [
+     -2.521,
+     -5.752,
+     -1.609
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "highpass@10dB",
+    "delta": -13.091489471390473,
+    "fold_deltas": [
+     -31.056,
+     -21.982,
+     13.763
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "highpass@5dB",
+    "delta": -14.472997861865737,
+    "fold_deltas": [
+     -23.538,
+     -22.246,
+     2.364
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "highpass@0dB",
+    "delta": 2.175357320814593,
+    "fold_deltas": [
+     15.457,
+     -23.246,
+     14.315
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "highpass@-5dB",
+    "delta": 4.529564427167789,
+    "fold_deltas": [
+     11.825,
+     -2.841,
+     4.605
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "drift+spikes",
+    "delta": -10.254107051084354,
+    "fold_deltas": [
+     -29.842,
+     -20.785,
+     19.865
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "clean",
+    "delta": 1.7309062889384232,
+    "fold_deltas": [
+     4.414,
+     0.43,
+     0.349
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@10dB",
+    "delta": 0.32256719234533665,
+    "fold_deltas": [
+     2.369,
+     -2.431,
+     1.029
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@5dB",
+    "delta": -3.7552920751199985,
+    "fold_deltas": [
+     1.872,
+     -10.176,
+     -2.962
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@0dB",
+    "delta": -6.722674256841593,
+    "fold_deltas": [
+     8.868,
+     -17.192,
+     -11.844
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@-5dB",
+    "delta": -10.551154972657981,
+    "fold_deltas": [
+     17.524,
+     -22.346,
+     -26.832
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@10dB",
+    "delta": -1.8283473532391952,
+    "fold_deltas": [
+     -2.547,
+     -3.661,
+     0.723
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@5dB",
+    "delta": -6.607436530298297,
+    "fold_deltas": [
+     -5.788,
+     -11.375,
+     -2.659
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@0dB",
+    "delta": -14.245285759449606,
+    "fold_deltas": [
+     -6.417,
+     -22.323,
+     -13.996
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@-5dB",
+    "delta": -6.350595930498872,
+    "fold_deltas": [
+     1.251,
+     -12.691,
+     -7.611
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@10dB",
+    "delta": -4.816801870304521,
+    "fold_deltas": [
+     -8.542,
+     -3.91,
+     -1.998
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@5dB",
+    "delta": -12.834260597867882,
+    "fold_deltas": [
+     -19.854,
+     -11.822,
+     -6.827
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@0dB",
+    "delta": -24.47664811288216,
+    "fold_deltas": [
+     -20.774,
+     -26.225,
+     -26.431
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@-5dB",
+    "delta": -16.881092275204107,
+    "fold_deltas": [
+     -14.985,
+     -22.041,
+     -13.617
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "drift+spikes",
+    "delta": 2.1546840182730165,
+    "fold_deltas": [
+     5.341,
+     0.289,
+     0.834
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "clean",
+    "delta": 1.942891412755787,
+    "fold_deltas": [
+     -3.903,
+     8.133,
+     1.599
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@10dB",
+    "delta": 2.5838296913364474,
+    "fold_deltas": [
+     -4.421,
+     10.159,
+     2.013
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@5dB",
+    "delta": 4.0884216485528215,
+    "fold_deltas": [
+     -3.981,
+     13.874,
+     2.372
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@0dB",
+    "delta": 9.872519351642902,
+    "fold_deltas": [
+     7.026,
+     18.863,
+     3.729
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@-5dB",
+    "delta": 20.407307515605698,
+    "fold_deltas": [
+     32.518,
+     20.701,
+     8.003
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@10dB",
+    "delta": 1.6427507517398112,
+    "fold_deltas": [
+     -4.101,
+     7.456,
+     1.573
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@5dB",
+    "delta": 0.9360714191018028,
+    "fold_deltas": [
+     -3.465,
+     5.244,
+     1.029
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@0dB",
+    "delta": -0.8009127439718734,
+    "fold_deltas": [
+     0.898,
+     -0.62,
+     -2.681
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@-5dB",
+    "delta": 16.69165267323561,
+    "fold_deltas": [
+     17.101,
+     14.714,
+     18.26
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@10dB",
+    "delta": 1.7181463311867422,
+    "fold_deltas": [
+     -3.892,
+     7.363,
+     1.683
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@5dB",
+    "delta": 0.946724161666476,
+    "fold_deltas": [
+     -2.892,
+     4.575,
+     1.157
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@0dB",
+    "delta": -1.754262796989399,
+    "fold_deltas": [
+     -0.146,
+     -2.016,
+     -3.101
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@-5dB",
+    "delta": 15.510690068492108,
+    "fold_deltas": [
+     14.918,
+     13.789,
+     17.824
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "drift+spikes",
+    "delta": 1.907553284812477,
+    "fold_deltas": [
+     -3.91,
+     8.147,
+     1.486
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "clean",
+    "delta": 3.449904875702984,
+    "fold_deltas": [
+     -4.566,
+     8.603,
+     6.313
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "lowpass@10dB",
+    "delta": 5.14145789084857,
+    "fold_deltas": [
+     -1.709,
+     12.37,
+     4.764
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "lowpass@5dB",
+    "delta": 12.853114600209468,
+    "fold_deltas": [
+     0.834,
+     26.669,
+     11.057
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "lowpass@0dB",
+    "delta": 28.824076180659258,
+    "fold_deltas": [
+     14.83,
+     45.095,
+     26.547
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "lowpass@-5dB",
+    "delta": 46.75620577756652,
+    "fold_deltas": [
+     53.852,
+     45.28,
+     41.136
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "white@10dB",
+    "delta": 4.678330583531547,
+    "fold_deltas": [
+     -1.19,
+     9.633,
+     5.591
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "white@5dB",
+    "delta": 2.980561147949679,
+    "fold_deltas": [
+     0.234,
+     4.638,
+     4.069
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "white@0dB",
+    "delta": 14.032931573830687,
+    "fold_deltas": [
+     15.004,
+     21.921,
+     5.174
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "white@-5dB",
+    "delta": 40.221183905857906,
+    "fold_deltas": [
+     55.13,
+     35.336,
+     30.198
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "highpass@10dB",
+    "delta": 5.315879485658492,
+    "fold_deltas": [
+     -0.38,
+     10.132,
+     6.196
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "highpass@5dB",
+    "delta": 3.3311311242906094,
+    "fold_deltas": [
+     1.431,
+     6.027,
+     2.536
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "highpass@0dB",
+    "delta": 20.67940775259449,
+    "fold_deltas": [
+     28.317,
+     17.061,
+     16.66
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "highpass@-5dB",
+    "delta": 41.00414583224987,
+    "fold_deltas": [
+     59.47,
+     30.875,
+     32.667
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "drift+spikes",
+    "delta": 3.834560233455884,
+    "fold_deltas": [
+     -3.632,
+     9.142,
+     5.994
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "clean",
+    "delta": 1.2959889069663195,
+    "fold_deltas": [
+     -5.683,
+     5.926,
+     3.645
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "lowpass@10dB",
+    "delta": 3.2552659625174982,
+    "fold_deltas": [
+     -3.12,
+     8.589,
+     4.297
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "lowpass@5dB",
+    "delta": 10.411931457159985,
+    "fold_deltas": [
+     0.217,
+     19.899,
+     11.12
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "lowpass@0dB",
+    "delta": 24.59146548239096,
+    "fold_deltas": [
+     8.897,
+     36.314,
+     28.563
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "lowpass@-5dB",
+    "delta": 42.47708359573435,
+    "fold_deltas": [
+     37.814,
+     49.206,
+     40.412
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "white@10dB",
+    "delta": 3.369485895851381,
+    "fold_deltas": [
+     -3.816,
+     8.91,
+     5.015
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "white@5dB",
+    "delta": 6.639799952359549,
+    "fold_deltas": [
+     -0.403,
+     13.301,
+     7.021
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "white@0dB",
+    "delta": 26.453544373616648,
+    "fold_deltas": [
+     35.789,
+     28.874,
+     14.697
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "white@-5dB",
+    "delta": 32.548802035182376,
+    "fold_deltas": [
+     49.384,
+     25.457,
+     22.805
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "highpass@10dB",
+    "delta": 3.2809855938871144,
+    "fold_deltas": [
+     -4.113,
+     9.675,
+     4.282
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "highpass@5dB",
+    "delta": 7.214529968614507,
+    "fold_deltas": [
+     4.84,
+     14.46,
+     2.344
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "highpass@0dB",
+    "delta": 31.883894034259445,
+    "fold_deltas": [
+     49.992,
+     27.915,
+     17.744
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "highpass@-5dB",
+    "delta": 29.60717752220747,
+    "fold_deltas": [
+     47.564,
+     23.695,
+     17.563
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "drift+spikes",
+    "delta": 2.314534347339889,
+    "fold_deltas": [
+     -3.394,
+     6.102,
+     4.235
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "clean",
+    "delta": 2.7552774015797894,
+    "fold_deltas": [
+     -3.899,
+     4.903,
+     7.262
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "lowpass@10dB",
+    "delta": 3.947653013680713,
+    "fold_deltas": [
+     -2.445,
+     7.929,
+     6.359
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "lowpass@5dB",
+    "delta": 11.843096405149304,
+    "fold_deltas": [
+     -0.076,
+     20.955,
+     14.651
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "lowpass@0dB",
+    "delta": 27.263261738123003,
+    "fold_deltas": [
+     12.957,
+     40.085,
+     28.748
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "lowpass@-5dB",
+    "delta": 44.90001034728632,
+    "fold_deltas": [
+     47.61,
+     43.971,
+     43.119
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "white@10dB",
+    "delta": 3.7647364914482204,
+    "fold_deltas": [
+     -1.232,
+     5.209,
+     7.316
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "white@5dB",
+    "delta": 2.7010123234844556,
+    "fold_deltas": [
+     0.115,
+     1.795,
+     6.193
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "white@0dB",
+    "delta": 9.018952437058852,
+    "fold_deltas": [
+     7.154,
+     12.075,
+     7.828
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "white@-5dB",
+    "delta": 32.84653529251321,
+    "fold_deltas": [
+     42.962,
+     28.974,
+     26.604
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "highpass@10dB",
+    "delta": 3.872693738420272,
+    "fold_deltas": [
+     -0.626,
+     4.331,
+     7.913
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "highpass@5dB",
+    "delta": 3.032422048488511,
+    "fold_deltas": [
+     1.742,
+     1.847,
+     5.509
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "highpass@0dB",
+    "delta": 13.326235648423442,
+    "fold_deltas": [
+     18.823,
+     10.901,
+     10.255
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "highpass@-5dB",
+    "delta": 36.23378700436448,
+    "fold_deltas": [
+     51.761,
+     26.999,
+     29.942
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "drift+spikes",
+    "delta": 3.1268715272230523,
+    "fold_deltas": [
+     -3.128,
+     5.096,
+     7.413
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "clean",
+    "delta": 2.4340352352376655,
+    "fold_deltas": [
+     -3.732,
+     5.196,
+     5.838
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "lowpass@10dB",
+    "delta": 3.211916352497665,
+    "fold_deltas": [
+     -3.234,
+     8.205,
+     4.664
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "lowpass@5dB",
+    "delta": 10.62277503831733,
+    "fold_deltas": [
+     -0.118,
+     20.476,
+     11.51
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "lowpass@0dB",
+    "delta": 26.624531573601814,
+    "fold_deltas": [
+     12.883,
+     39.327,
+     27.663
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "lowpass@-5dB",
+    "delta": 43.94155612844606,
+    "fold_deltas": [
+     42.027,
+     47.026,
+     42.771
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "white@10dB",
+    "delta": 3.50333076068006,
+    "fold_deltas": [
+     -1.208,
+     5.523,
+     6.195
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "white@5dB",
+    "delta": 2.7378959722851968,
+    "fold_deltas": [
+     0.737,
+     2.641,
+     4.835
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "white@0dB",
+    "delta": 8.488057983362815,
+    "fold_deltas": [
+     6.856,
+     11.659,
+     6.95
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "white@-5dB",
+    "delta": 32.34523096780152,
+    "fold_deltas": [
+     47.545,
+     24.138,
+     25.353
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "highpass@10dB",
+    "delta": 3.7673193455123246,
+    "fold_deltas": [
+     -0.999,
+     4.95,
+     7.351
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "highpass@5dB",
+    "delta": 2.987246185767797,
+    "fold_deltas": [
+     0.44,
+     2.908,
+     5.614
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "highpass@0dB",
+    "delta": 14.184668316594783,
+    "fold_deltas": [
+     17.4,
+     9.263,
+     15.891
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "highpass@-5dB",
+    "delta": 34.13263277850697,
+    "fold_deltas": [
+     50.937,
+     18.175,
+     33.286
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "drift+spikes",
+    "delta": 2.8705844609548805,
+    "fold_deltas": [
+     -2.993,
+     5.712,
+     5.892
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   }
+  ],
+  "mixed": [
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -2.671187614445595,
+    "fold_deltas": [
+     -10.083,
+     1.472,
+     0.597
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -0.5844823644950795,
+    "fold_deltas": [
+     -5.651,
+     2.985,
+     0.912
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": 4.901550378914646,
+    "fold_deltas": [
+     1.982,
+     6.362,
+     6.361
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": 9.220861397725704,
+    "fold_deltas": [
+     17.539,
+     9.401,
+     0.723
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": 11.109297580144615,
+    "fold_deltas": [
+     31.734,
+     0.005,
+     1.588
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -2.0433538160949567,
+    "fold_deltas": [
+     -6.303,
+     0.225,
+     -0.052
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -4.028722734290618,
+    "fold_deltas": [
+     -4.073,
+     -6.831,
+     -1.182
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": -9.144718435157467,
+    "fold_deltas": [
+     -18.243,
+     -5.218,
+     -3.973
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": -2.5829498855953705,
+    "fold_deltas": [
+     -15.508,
+     13.125,
+     -5.366
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -1.173405638788097,
+    "fold_deltas": [
+     -5.223,
+     1.271,
+     0.432
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -4.3241339626079425,
+    "fold_deltas": [
+     -2.493,
+     -6.194,
+     -4.285
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": -11.250212346412695,
+    "fold_deltas": [
+     -30.778,
+     2.475,
+     -5.448
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": -10.438471547013771,
+    "fold_deltas": [
+     -3.839,
+     -24.357,
+     -3.12
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp",
+    "b": "baseline",
+    "question": "Q1 filter at baseline capacity",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -2.33735822460879,
+    "fold_deltas": [
+     -9.211,
+     1.77,
+     0.429
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -2.1775626800960333,
+    "fold_deltas": [
+     -6.071,
+     -0.121,
+     -0.341
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -1.5236927654136092,
+    "fold_deltas": [
+     -4.214,
+     0.016,
+     -0.373
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": -1.4111643310951745,
+    "fold_deltas": [
+     -2.736,
+     0.001,
+     -1.499
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": 1.168676780393359,
+    "fold_deltas": [
+     4.05,
+     2.187,
+     -2.731
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": 1.3270050828394313,
+    "fold_deltas": [
+     4.517,
+     0.0,
+     -0.536
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -2.1174621450451405,
+    "fold_deltas": [
+     -4.834,
+     -1.071,
+     -0.447
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -1.5657941461056097,
+    "fold_deltas": [
+     -3.139,
+     -1.219,
+     -0.34
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": 0.5459223754974806,
+    "fold_deltas": [
+     -2.035,
+     4.781,
+     -1.108
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": -1.0840248431525257,
+    "fold_deltas": [
+     -6.679,
+     5.125,
+     -1.698
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -1.690667642981725,
+    "fold_deltas": [
+     -3.766,
+     -0.863,
+     -0.442
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -1.6992219300049243,
+    "fold_deltas": [
+     -1.374,
+     -3.428,
+     -0.296
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": -1.3767005798750607,
+    "fold_deltas": [
+     -3.379,
+     2.72,
+     -3.471
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": -4.094695605647504,
+    "fold_deltas": [
+     -7.252,
+     1.45,
+     -6.482
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "no_residual",
+    "question": "Q1 filter at PAC capacity",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -1.7973015902499512,
+    "fold_deltas": [
+     -4.852,
+     -0.009,
+     -0.531
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -2.414292497893759,
+    "fold_deltas": [
+     -5.868,
+     -1.372,
+     -0.003
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -1.5693944726733828,
+    "fold_deltas": [
+     -3.647,
+     -0.725,
+     -0.336
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": 1.5850237361463602,
+    "fold_deltas": [
+     2.138,
+     0.349,
+     2.268
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": 3.9547479099840075,
+    "fold_deltas": [
+     8.294,
+     2.602,
+     0.968
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": 2.74111510722175,
+    "fold_deltas": [
+     6.929,
+     0.0,
+     1.295
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -2.5728713374720535,
+    "fold_deltas": [
+     -5.969,
+     -1.899,
+     0.149
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -2.928242644672558,
+    "fold_deltas": [
+     -5.364,
+     -3.68,
+     0.26
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": 1.7358297284162962,
+    "fold_deltas": [
+     -0.769,
+     6.386,
+     -0.409
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": -0.612079282900711,
+    "fold_deltas": [
+     -7.366,
+     2.578,
+     2.952
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -2.1412307691896757,
+    "fold_deltas": [
+     -4.821,
+     -1.382,
+     -0.221
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -4.113937000168804,
+    "fold_deltas": [
+     -3.664,
+     -4.75,
+     -3.928
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": -0.17433081742236803,
+    "fold_deltas": [
+     0.85,
+     0.156,
+     -1.53
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": 1.3545596655503285,
+    "fold_deltas": [
+     2.695,
+     0.685,
+     0.683
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "baseline",
+    "question": "PAC vs standard CNN",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -2.032569770503381,
+    "fold_deltas": [
+     -4.744,
+     -1.028,
+     -0.326
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -4.6949752597901435,
+    "fold_deltas": [
+     -8.419,
+     -4.29,
+     -1.375
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -4.4983966621768765,
+    "fold_deltas": [
+     -6.458,
+     -5.572,
+     -1.465
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": -10.238311367014248,
+    "fold_deltas": [
+     -4.153,
+     -13.705,
+     -12.858
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": -14.806902756494388,
+    "fold_deltas": [
+     -2.692,
+     -16.052,
+     -25.677
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": -17.970990123584183,
+    "fold_deltas": [
+     -10.219,
+     -10.549,
+     -33.145
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -5.627813361621939,
+    "fold_deltas": [
+     -8.841,
+     -6.107,
+     -1.935
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -4.515068158025642,
+    "fold_deltas": [
+     -8.029,
+     -2.281,
+     -3.235
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": -6.584839009352531,
+    "fold_deltas": [
+     -6.546,
+     -5.768,
+     -7.441
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": -19.598777420697733,
+    "fold_deltas": [
+     -32.505,
+     -10.343,
+     -15.948
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -5.242889914640173,
+    "fold_deltas": [
+     -8.044,
+     -5.868,
+     -1.817
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -5.170929123081511,
+    "fold_deltas": [
+     -7.642,
+     -6.574,
+     -1.296
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": -7.626415140265197,
+    "fold_deltas": [
+     -14.028,
+     -6.465,
+     -2.385
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": -18.072642898725757,
+    "fold_deltas": [
+     -35.443,
+     -4.456,
+     -14.319
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "wdcnn",
+    "question": "PAC vs WDCNN-style",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -4.56058462351564,
+    "fold_deltas": [
+     -7.442,
+     -4.5,
+     -1.74
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "clean",
+    "delta": -15.023283135107313,
+    "fold_deltas": [
+     -33.863,
+     -4.721,
+     -6.486
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "lowpass@10dB",
+    "delta": -13.013807744221886,
+    "fold_deltas": [
+     -31.628,
+     -1.47,
+     -5.943
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "lowpass@5dB",
+    "delta": -17.698072529011274,
+    "fold_deltas": [
+     -27.338,
+     -6.622,
+     -19.134
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "lowpass@0dB",
+    "delta": -23.647243037877303,
+    "fold_deltas": [
+     -19.882,
+     -15.747,
+     -35.313
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "lowpass@-5dB",
+    "delta": -41.84195330802172,
+    "fold_deltas": [
+     -44.475,
+     -30.938,
+     -50.113
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "white@10dB",
+    "delta": -15.149315153871463,
+    "fold_deltas": [
+     -35.073,
+     -4.026,
+     -6.349
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "white@5dB",
+    "delta": -12.718576883839354,
+    "fold_deltas": [
+     -31.281,
+     3.773,
+     -10.648
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "white@0dB",
+    "delta": 2.701088230990931,
+    "fold_deltas": [
+     3.109,
+     3.845,
+     1.149
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "white@-5dB",
+    "delta": 0.6086034699870867,
+    "fold_deltas": [
+     -5.459,
+     12.585,
+     -5.299
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "highpass@10dB",
+    "delta": -15.158937389965239,
+    "fold_deltas": [
+     -34.07,
+     -4.514,
+     -6.892
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "highpass@5dB",
+    "delta": -14.065128163877757,
+    "fold_deltas": [
+     -31.335,
+     -1.073,
+     -9.788
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "highpass@0dB",
+    "delta": 0.8983808466366506,
+    "fold_deltas": [
+     -8.802,
+     6.013,
+     5.484
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "highpass@-5dB",
+    "delta": 2.644076264645296,
+    "fold_deltas": [
+     -9.176,
+     23.486,
+     -6.378
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "physics",
+    "b": "rf",
+    "question": "PAC vs classical RF",
+    "family": "primary",
+    "condition": "drift+spikes",
+    "delta": -13.77745659340597,
+    "fold_deltas": [
+     -32.379,
+     -3.457,
+     -5.496
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "clean",
+    "delta": 0.5439212730788133,
+    "fold_deltas": [
+     1.06,
+     -0.421,
+     0.993
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "lowpass@10dB",
+    "delta": 1.2729350235520087,
+    "fold_deltas": [
+     1.971,
+     -0.252,
+     2.1
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "lowpass@5dB",
+    "delta": 1.423171185946077,
+    "fold_deltas": [
+     1.594,
+     0.356,
+     2.32
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "lowpass@0dB",
+    "delta": -0.3964934982507356,
+    "fold_deltas": [
+     0.093,
+     -1.9,
+     0.618
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "lowpass@-5dB",
+    "delta": -0.2654636490429218,
+    "fold_deltas": [
+     -0.985,
+     0.0,
+     0.188
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "white@10dB",
+    "delta": 0.7114239226277709,
+    "fold_deltas": [
+     1.17,
+     0.279,
+     0.685
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "white@5dB",
+    "delta": 3.0286524754108157,
+    "fold_deltas": [
+     1.87,
+     6.024,
+     1.192
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "white@0dB",
+    "delta": -0.8838251754540636,
+    "fold_deltas": [
+     -11.032,
+     6.566,
+     1.815
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "white@-5dB",
+    "delta": -0.9612975894741543,
+    "fold_deltas": [
+     -0.146,
+     -4.167,
+     1.43
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "highpass@10dB",
+    "delta": 0.5840007628750215,
+    "fold_deltas": [
+     1.222,
+     -0.226,
+     0.756
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "highpass@5dB",
+    "delta": 2.140808571172388,
+    "fold_deltas": [
+     1.435,
+     3.396,
+     1.591
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "highpass@0dB",
+    "delta": -2.150626077345039,
+    "fold_deltas": [
+     -9.114,
+     3.602,
+     -0.94
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "highpass@-5dB",
+    "delta": 4.82539277733872,
+    "fold_deltas": [
+     -0.006,
+     13.064,
+     1.418
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_lhp",
+    "b": "baseline_hp",
+    "question": "S1 learnable vs fixed filter",
+    "family": "secondary",
+    "condition": "drift+spikes",
+    "delta": 0.7116058714591725,
+    "fold_deltas": [
+     1.364,
+     -0.585,
+     1.356
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "clean",
+    "delta": 0.8200050009876682,
+    "fold_deltas": [
+     -0.649,
+     2.382,
+     0.728
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "lowpass@10dB",
+    "delta": 1.5003655334683248,
+    "fold_deltas": [
+     0.091,
+     3.144,
+     1.267
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "lowpass@5dB",
+    "delta": 4.492733228944833,
+    "fold_deltas": [
+     0.295,
+     6.423,
+     6.76
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "lowpass@0dB",
+    "delta": 6.700793559465265,
+    "fold_deltas": [
+     9.412,
+     8.603,
+     2.088
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "lowpass@-5dB",
+    "delta": 12.964529696374292,
+    "fold_deltas": [
+     33.547,
+     0.044,
+     5.302
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "white@10dB",
+    "delta": 1.2466455850363332,
+    "fold_deltas": [
+     1.609,
+     2.005,
+     0.126
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "white@5dB",
+    "delta": 0.20020529068573248,
+    "fold_deltas": [
+     2.277,
+     -0.579,
+     -1.097
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "white@0dB",
+    "delta": -9.92658018138925,
+    "fold_deltas": [
+     -19.917,
+     -2.603,
+     -7.261
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "white@-5dB",
+    "delta": -8.00847614732656,
+    "fold_deltas": [
+     -8.288,
+     -6.981,
+     -8.756
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "highpass@10dB",
+    "delta": 1.4133176274005426,
+    "fold_deltas": [
+     1.441,
+     2.316,
+     0.484
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "highpass@5dB",
+    "delta": 0.5281203561220688,
+    "fold_deltas": [
+     2.105,
+     0.424,
+     -0.945
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "highpass@0dB",
+    "delta": -17.407999894018968,
+    "fold_deltas": [
+     -40.649,
+     5.761,
+     -17.336
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "highpass@-5dB",
+    "delta": -11.835985861981763,
+    "fold_deltas": [
+     -6.541,
+     -23.497,
+     -5.471
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_dual",
+    "b": "physics",
+    "question": "S2 single residual stream vs PAC",
+    "family": "secondary",
+    "condition": "drift+spikes",
+    "delta": 0.6460880106948323,
+    "fold_deltas": [
+     -1.307,
+     2.315,
+     0.93
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "clean",
+    "delta": -10.178983835916975,
+    "fold_deltas": [
+     -29.149,
+     -20.942,
+     19.553
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "lowpass@10dB",
+    "delta": -8.682345873002705,
+    "fold_deltas": [
+     -29.31,
+     -15.053,
+     18.316
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "lowpass@5dB",
+    "delta": -8.09170036841938,
+    "fold_deltas": [
+     -26.768,
+     -8.821,
+     11.314
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "lowpass@0dB",
+    "delta": -7.234014337336711,
+    "fold_deltas": [
+     -12.749,
+     -6.342,
+     -2.611
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "lowpass@-5dB",
+    "delta": -15.66724766516188,
+    "fold_deltas": [
+     -9.949,
+     -20.532,
+     -16.52
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "white@10dB",
+    "delta": -11.254625531656137,
+    "fold_deltas": [
+     -29.57,
+     -20.311,
+     16.117
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "white@5dB",
+    "delta": -15.924292344686078,
+    "fold_deltas": [
+     -29.169,
+     -20.607,
+     2.004
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "white@0dB",
+    "delta": -10.483367817969905,
+    "fold_deltas": [
+     -4.403,
+     -25.406,
+     -1.642
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "white@-5dB",
+    "delta": -3.8908020718148073,
+    "fold_deltas": [
+     -1.227,
+     -6.182,
+     -4.263
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "highpass@10dB",
+    "delta": -10.868277742219469,
+    "fold_deltas": [
+     -28.74,
+     -20.602,
+     16.738
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "highpass@5dB",
+    "delta": -14.022452009133142,
+    "fold_deltas": [
+     -27.236,
+     -21.339,
+     6.508
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "highpass@0dB",
+    "delta": -7.427829923108985,
+    "fold_deltas": [
+     -1.733,
+     -23.831,
+     3.28
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "highpass@-5dB",
+    "delta": 3.764940320208414,
+    "fold_deltas": [
+     13.527,
+     -5.452,
+     3.219
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "kin",
+    "b": "rf",
+    "question": "S3 kinematic vs spectral features",
+    "family": "secondary",
+    "condition": "drift+spikes",
+    "delta": -10.132595773944324,
+    "fold_deltas": [
+     -28.981,
+     -19.814,
+     18.397
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "clean",
+    "delta": -2.6583350164181687,
+    "fold_deltas": [
+     -11.6,
+     2.778,
+     0.848
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@10dB",
+    "delta": -2.6721092921554024,
+    "fold_deltas": [
+     -5.467,
+     -3.225,
+     0.676
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@5dB",
+    "delta": -5.360707267758617,
+    "fold_deltas": [
+     -1.994,
+     -7.472,
+     -6.616
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@0dB",
+    "delta": -10.409330900882354,
+    "fold_deltas": [
+     -3.666,
+     -10.226,
+     -17.336
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@-5dB",
+    "delta": -15.658551434686407,
+    "fold_deltas": [
+     -7.881,
+     -9.988,
+     -29.106
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@10dB",
+    "delta": -3.3834453092383896,
+    "fold_deltas": [
+     -8.651,
+     -2.068,
+     0.569
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@5dB",
+    "delta": -7.371229567511992,
+    "fold_deltas": [
+     -8.116,
+     -8.386,
+     -5.612
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@0dB",
+    "delta": -18.553054504909714,
+    "fold_deltas": [
+     -14.563,
+     -19.484,
+     -21.611
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@-5dB",
+    "delta": -24.915288935403726,
+    "fold_deltas": [
+     -29.305,
+     -23.274,
+     -22.167
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@10dB",
+    "delta": -3.010156434911354,
+    "fold_deltas": [
+     -7.306,
+     -1.341,
+     -0.383
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@5dB",
+    "delta": -6.005764954421608,
+    "fold_deltas": [
+     -7.425,
+     -7.551,
+     -3.041
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@0dB",
+    "delta": -23.206855947413185,
+    "fold_deltas": [
+     -19.732,
+     -24.95,
+     -24.938
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@-5dB",
+    "delta": -28.676038266327357,
+    "fold_deltas": [
+     -23.161,
+     -34.423,
+     -28.444
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "resnet2d",
+    "b": "wdcnn",
+    "question": "T1 pre-trained 2D ResNet vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "drift+spikes",
+    "delta": -3.03982286858497,
+    "fold_deltas": [
+     -9.51,
+     0.463,
+     -0.073
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "clean",
+    "delta": 0.7834623586213733,
+    "fold_deltas": [
+     -8.379,
+     6.747,
+     3.982
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@10dB",
+    "delta": 2.0416363004201394,
+    "fold_deltas": [
+     -6.93,
+     8.78,
+     4.274
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@5dB",
+    "delta": 4.035568883012888,
+    "fold_deltas": [
+     -4.6,
+     12.548,
+     4.159
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@0dB",
+    "delta": 11.734897396017763,
+    "fold_deltas": [
+     6.224,
+     24.234,
+     4.746
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "lowpass@-5dB",
+    "delta": 25.850845760060537,
+    "fold_deltas": [
+     34.254,
+     32.997,
+     10.302
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@10dB",
+    "delta": 0.7523192720285863,
+    "fold_deltas": [
+     -8.081,
+     6.112,
+     4.226
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@5dB",
+    "delta": -0.3177052901386735,
+    "fold_deltas": [
+     -7.917,
+     3.578,
+     3.385
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@0dB",
+    "delta": -2.5130857524452472,
+    "fold_deltas": [
+     -5.467,
+     -0.353,
+     -1.719
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "white@-5dB",
+    "delta": 10.070087779327281,
+    "fold_deltas": [
+     10.858,
+     8.916,
+     10.436
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@10dB",
+    "delta": 0.8528152038797027,
+    "fold_deltas": [
+     -7.957,
+     6.302,
+     4.213
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@5dB",
+    "delta": -0.3557168752305652,
+    "fold_deltas": [
+     -7.882,
+     3.116,
+     3.698
+    ],
+    "folds_agree": 1,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@0dB",
+    "delta": -3.7888784065045917,
+    "fold_deltas": [
+     -6.642,
+     -3.026,
+     -1.698
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "highpass@-5dB",
+    "delta": 9.10004221664016,
+    "fold_deltas": [
+     9.953,
+     4.008,
+     13.339
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "wdcnn_adabn",
+    "b": "wdcnn",
+    "question": "T2 AdaBN vs WDCNN-style",
+    "family": "tertiary",
+    "condition": "drift+spikes",
+    "delta": 1.3058816674184992,
+    "fold_deltas": [
+     -7.32,
+     7.216,
+     4.022
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "clean",
+    "delta": 4.112604697102664,
+    "fold_deltas": [
+     -3.523,
+     9.103,
+     6.758
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "lowpass@10dB",
+    "delta": 7.144855439793047,
+    "fold_deltas": [
+     2.435,
+     13.972,
+     5.028
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "lowpass@5dB",
+    "delta": 18.799373355764306,
+    "fold_deltas": [
+     11.763,
+     27.867,
+     16.768
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "lowpass@0dB",
+    "delta": 34.62642424281782,
+    "fold_deltas": [
+     30.044,
+     46.324,
+     27.511
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "lowpass@-5dB",
+    "delta": 50.403929656953814,
+    "fold_deltas": [
+     65.721,
+     44.445,
+     41.045
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "white@10dB",
+    "delta": 5.892575496694657,
+    "fold_deltas": [
+     -0.651,
+     11.842,
+     6.486
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "white@5dB",
+    "delta": 4.670846542743649,
+    "fold_deltas": [
+     1.873,
+     6.614,
+     5.526
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "white@0dB",
+    "delta": 11.880078823383862,
+    "fold_deltas": [
+     10.909,
+     20.28,
+     4.451
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "white@-5dB",
+    "delta": 38.299197439556075,
+    "fold_deltas": [
+     49.004,
+     33.727,
+     32.166
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "highpass@10dB",
+    "delta": 6.40117005422258,
+    "fold_deltas": [
+     -0.272,
+     11.969,
+     7.506
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "highpass@5dB",
+    "delta": 4.9377846846250835,
+    "fold_deltas": [
+     2.924,
+     9.056,
+     2.833
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "highpass@0dB",
+    "delta": 10.87622857158206,
+    "fold_deltas": [
+     18.383,
+     12.71,
+     1.536
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "highpass@-5dB",
+    "delta": 38.158269522346636,
+    "fold_deltas": [
+     60.788,
+     21.324,
+     32.362
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_adabn",
+    "b": "baseline",
+    "question": "A1 AdaBN vs standard CNN",
+    "family": "adabn",
+    "condition": "drift+spikes",
+    "delta": 5.152722966526102,
+    "fold_deltas": [
+     -1.103,
+     9.726,
+     6.836
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "clean",
+    "delta": 2.0154226399766557,
+    "fold_deltas": [
+     -2.986,
+     6.748,
+     2.284
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "lowpass@10dB",
+    "delta": 2.9141278719707273,
+    "fold_deltas": [
+     -3.442,
+     9.542,
+     2.642
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "lowpass@5dB",
+    "delta": 9.38978334969807,
+    "fold_deltas": [
+     -2.604,
+     20.152,
+     10.621
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "lowpass@0dB",
+    "delta": 22.240996245051978,
+    "fold_deltas": [
+     2.149,
+     36.421,
+     28.153
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "lowpass@-5dB",
+    "delta": 39.522570418824905,
+    "fold_deltas": [
+     28.559,
+     48.578,
+     41.431
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "white@10dB",
+    "delta": 3.256272341075397,
+    "fold_deltas": [
+     -4.076,
+     10.128,
+     3.717
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "white@5dB",
+    "delta": 4.221056306493189,
+    "fold_deltas": [
+     -4.285,
+     11.141,
+     5.807
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "white@0dB",
+    "delta": 16.550784256723702,
+    "fold_deltas": [
+     19.839,
+     21.082,
+     8.732
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "white@-5dB",
+    "delta": 31.25377988415084,
+    "fold_deltas": [
+     55.647,
+     10.59,
+     27.524
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "highpass@10dB",
+    "delta": 2.2783723176487505,
+    "fold_deltas": [
+     -5.005,
+     8.532,
+     3.308
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "highpass@5dB",
+    "delta": 3.271456074328379,
+    "fold_deltas": [
+     -4.637,
+     10.83,
+     3.622
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "highpass@0dB",
+    "delta": 16.275176606863674,
+    "fold_deltas": [
+     40.366,
+     3.607,
+     4.853
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "highpass@-5dB",
+    "delta": 39.097928494849455,
+    "fold_deltas": [
+     56.312,
+     35.106,
+     25.876
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "baseline_hp_adabn",
+    "b": "baseline_hp",
+    "question": "A2 AdaBN vs CNN + fixed filter",
+    "family": "adabn",
+    "condition": "drift+spikes",
+    "delta": 2.645142680946146,
+    "fold_deltas": [
+     -1.906,
+     6.905,
+     2.936
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "clean",
+    "delta": 2.8966273747528297,
+    "fold_deltas": [
+     -0.888,
+     4.116,
+     5.462
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "lowpass@10dB",
+    "delta": 4.585031350728645,
+    "fold_deltas": [
+     0.588,
+     8.222,
+     4.945
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "lowpass@5dB",
+    "delta": 12.52331540529108,
+    "fold_deltas": [
+     2.293,
+     21.101,
+     14.175
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "lowpass@0dB",
+    "delta": 29.506157187618218,
+    "fold_deltas": [
+     21.485,
+     40.313,
+     26.72
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "lowpass@-5dB",
+    "delta": 48.92459648928377,
+    "fold_deltas": [
+     60.721,
+     43.282,
+     42.77
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "white@10dB",
+    "delta": 3.8291427785659473,
+    "fold_deltas": [
+     0.214,
+     5.667,
+     5.606
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "white@5dB",
+    "delta": 2.67757661016964,
+    "fold_deltas": [
+     0.523,
+     1.763,
+     5.746
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "white@0dB",
+    "delta": 7.031228060766689,
+    "fold_deltas": [
+     3.369,
+     11.989,
+     5.736
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "white@-5dB",
+    "delta": 35.72968969720225,
+    "fold_deltas": [
+     45.217,
+     32.985,
+     28.988
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "highpass@10dB",
+    "delta": 3.705697895823507,
+    "fold_deltas": [
+     -0.494,
+     5.186,
+     6.426
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "highpass@5dB",
+    "delta": 2.292953612371034,
+    "fold_deltas": [
+     -1.454,
+     2.274,
+     6.06
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "highpass@0dB",
+    "delta": 3.341436559829089,
+    "fold_deltas": [
+     2.078,
+     7.162,
+     0.785
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "highpass@-5dB",
+    "delta": 27.897038427577556,
+    "fold_deltas": [
+     39.213,
+     16.937,
+     27.541
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "no_residual_adabn",
+    "b": "no_residual",
+    "question": "A3 AdaBN vs PAC w/o filter",
+    "family": "adabn",
+    "condition": "drift+spikes",
+    "delta": 3.5708886391066983,
+    "fold_deltas": [
+     0.229,
+     4.502,
+     5.982
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "clean",
+    "delta": 1.206678226616475,
+    "fold_deltas": [
+     -6.748,
+     5.464,
+     4.904
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "lowpass@10dB",
+    "delta": 2.434408117287299,
+    "fold_deltas": [
+     -6.709,
+     9.546,
+     4.467
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "lowpass@5dB",
+    "delta": 10.661239490185148,
+    "fold_deltas": [
+     -4.87,
+     22.581,
+     14.273
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "lowpass@0dB",
+    "delta": 25.785703211250848,
+    "fold_deltas": [
+     9.873,
+     39.73,
+     27.755
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "lowpass@-5dB",
+    "delta": 46.259030135775554,
+    "fold_deltas": [
+     51.74,
+     45.087,
+     41.951
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "white@10dB",
+    "delta": 2.5499492554018204,
+    "fold_deltas": [
+     -5.875,
+     8.277,
+     5.248
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "white@5dB",
+    "delta": 1.588433656029056,
+    "fold_deltas": [
+     -5.442,
+     4.901,
+     5.306
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "white@0dB",
+    "delta": 4.672730988790974,
+    "fold_deltas": [
+     -0.871,
+     9.039,
+     5.85
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "white@-5dB",
+    "delta": 35.87129877384985,
+    "fold_deltas": [
+     48.776,
+     28.495,
+     30.343
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "highpass@10dB",
+    "delta": 2.3030824373634218,
+    "fold_deltas": [
+     -7.044,
+     7.393,
+     6.56
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "highpass@5dB",
+    "delta": 1.8177476072496102,
+    "fold_deltas": [
+     -7.947,
+     7.311,
+     6.09
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "highpass@0dB",
+    "delta": 3.397683604890785,
+    "fold_deltas": [
+     0.672,
+     5.966,
+     3.554
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "highpass@-5dB",
+    "delta": 31.12971055263935,
+    "fold_deltas": [
+     44.003,
+     16.103,
+     33.283
+    ],
+    "folds_agree": 3,
+    "n_folds": 3
+   },
+   {
+    "a": "physics_adabn",
+    "b": "physics",
+    "question": "A4 AdaBN vs PAC",
+    "family": "adabn",
+    "condition": "drift+spikes",
+    "delta": 1.4563634691711609,
+    "fold_deltas": [
+     -6.52,
+     5.946,
+     4.943
+    ],
+    "folds_agree": 2,
+    "n_folds": 3
+   }
+  ]
+ }
+}
