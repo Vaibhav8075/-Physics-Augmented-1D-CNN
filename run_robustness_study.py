@@ -33,9 +33,13 @@ AdaBN questions (planned in paper/review/ANALYSIS_PLAN_2026-10-28.md before they
   A1-A4  Does AdaBN help the other batch-norm networks too (standard CNN, CNN + fixed filter,
          PAC w/o filter, PAC)? An AdaBN model whose base network is in the same run reuses the base's
          trained weights, so each pair differs only in the test-time batch-norm statistics.
+TENT questions (planned in paper/review/ANALYSIS_PLAN_2026-10-30_tent.md before they were run):
+  E1-E5   Does TENT, test-time entropy minimisation over the batch-norm scale and shift (Wang et al.,
+          ICLR 2021), beat AdaBN on each batch-norm network (family tent)?
+  E6-E10  Does TENT beat no adaptation (family tent-base)? TENT models share their base's weights too.
 Paired Wilcoxon tests over (fold, seed) pairs, Holm-corrected within each training
-regime and contrast family (primary Q1-Q4, secondary S1-S3, tertiary T1-T2, adabn A1-A4) over all its
-contrasts and test conditions. --add-models trains only the given models and merges them
+regime and contrast family (primary Q1-Q4, secondary S1-S3, tertiary T1-T2, adabn A1-A4, tent E1-E5,
+tent-base E6-E10) over all its contrasts and test conditions. --add-models trains only the given models and merges them
 into the saved results (same protocol; the test noise depends only on fold and condition).
 """
 import os
@@ -54,7 +58,7 @@ from sklearn.ensemble import RandomForestClassifier
 
 import config
 from common import (set_seed, make_loaders, train_model, predict_logits, classification_metrics,
-                    add_real_world_impairments, adapt_batchnorm, epoch_logger, NOISE_SPECTRA)
+                    add_real_world_impairments, adapt_batchnorm, tent_predict, epoch_logger, NOISE_SPECTRA)
 from models import Baseline1DCNN, WideKernelCNN, PhysicsAugmentedCalibratedCNN, SpectrogramResNet
 from kinematic_features import kinematic_features, CWRU_DE_ORDERS
 
@@ -87,17 +91,28 @@ MODEL_SPECS = {
     "no_residual_adabn": ("PAC w/o fixed filter + AdaBN",
                           lambda: PhysicsAugmentedCalibratedCNN(use_residual_filter=False)),
     "physics_adabn": ("PAC-1DCNN (full) + AdaBN", lambda: PhysicsAugmentedCalibratedCNN()),
+    "wdcnn_tent": ("WDCNN-style CNN + TENT", lambda: WideKernelCNN()),
+    "baseline_tent": ("Standard 1D-CNN + TENT", lambda: Baseline1DCNN()),
+    "baseline_hp_tent": ("Standard 1D-CNN + fixed filter + TENT", lambda: Baseline1DCNN(highpass_input=True)),
+    "no_residual_tent": ("PAC w/o fixed filter + TENT",
+                         lambda: PhysicsAugmentedCalibratedCNN(use_residual_filter=False)),
+    "physics_tent": ("PAC-1DCNN (full) + TENT", lambda: PhysicsAugmentedCalibratedCNN()),
 }
 CLASSICAL = ("rf", "kin")  # feature-based models, trained with train_rf
 # AdaBN model -> its base network. Batch-norm statistics are re-estimated on each test condition's
 # windows. If the base is in the same run, the AdaBN model shares its trained weights.
 ADABN = {"wdcnn_adabn": "wdcnn", "baseline_adabn": "baseline", "baseline_hp_adabn": "baseline_hp",
          "no_residual_adabn": "no_residual", "physics_adabn": "physics"}
+# TENT model -> its base network (paper/review/ANALYSIS_PLAN_2026-10-30_tent.md): entropy minimisation on
+# each test condition's windows, starting from the base's trained weights, which it shares in the same run.
+TENT = {"wdcnn_tent": "wdcnn", "baseline_tent": "baseline", "baseline_hp_tent": "baseline_hp",
+        "no_residual_tent": "no_residual", "physics_tent": "physics"}
+BASE = {**ADABN, **TENT}
 
 
 def shares_weights(key, nn_keys):
-    """True for an AdaBN model whose base network is trained in the same run."""
-    return ADABN.get(key) in nn_keys
+    """True for an AdaBN or TENT model whose base network is trained in the same run."""
+    return BASE.get(key) in nn_keys
 # (a, b, question, family): effect = mean(a - b); positive = a better. Holm runs per regime and family.
 CONTRASTS = [
     ("baseline_hp", "baseline", "Q1 filter at baseline capacity", "primary"),
@@ -114,6 +129,16 @@ CONTRASTS = [
     ("baseline_hp_adabn", "baseline_hp", "A2 AdaBN vs CNN + fixed filter", "adabn"),
     ("no_residual_adabn", "no_residual", "A3 AdaBN vs PAC w/o filter", "adabn"),
     ("physics_adabn", "physics", "A4 AdaBN vs PAC", "adabn"),
+    ("baseline_tent", "baseline_adabn", "E1 TENT vs AdaBN, standard CNN", "tent"),
+    ("baseline_hp_tent", "baseline_hp_adabn", "E2 TENT vs AdaBN, CNN + fixed filter", "tent"),
+    ("no_residual_tent", "no_residual_adabn", "E3 TENT vs AdaBN, PAC w/o filter", "tent"),
+    ("physics_tent", "physics_adabn", "E4 TENT vs AdaBN, PAC", "tent"),
+    ("wdcnn_tent", "wdcnn_adabn", "E5 TENT vs AdaBN, WDCNN-style", "tent"),
+    ("baseline_tent", "baseline", "E6 TENT vs standard CNN", "tent-base"),
+    ("baseline_hp_tent", "baseline_hp", "E7 TENT vs CNN + fixed filter", "tent-base"),
+    ("no_residual_tent", "no_residual", "E8 TENT vs PAC w/o filter", "tent-base"),
+    ("physics_tent", "physics", "E9 TENT vs PAC", "tent-base"),
+    ("wdcnn_tent", "wdcnn", "E10 TENT vs WDCNN-style", "tent-base"),
 ]
 METRICS = ["macro_f1", "accuracy", "false_alarm_rate", "missed_fault_rate", "ece"]
 # Plus the mean F1 of the three fault classes: the healthy class leaks through the time split (one healthy bearing)
@@ -266,7 +291,7 @@ def run(seeds, epochs, regimes, model_keys, folds=FAULT_SIZES, resume=False, add
                           f"ETA {eta:.0f} min", flush=True)
                 for key in nn_keys:
                     if shares_weights(key, nn_keys):
-                        trained[(regime, seed, key)] = trained[(regime, seed, ADABN[key])]
+                        trained[(regime, seed, key)] = trained[(regime, seed, BASE[key])]
 
         classical = [k for k in CLASSICAL if k in model_keys]
         records = {(r, s, k): {"held_out_size": held_out, "regime": r, "seed": s, "model": k, "test": {}}
@@ -278,9 +303,12 @@ def run(seeds, epochs, regimes, model_keys, folds=FAULT_SIZES, resume=False, add
             for key in classical:
                 test_feats[key][name] = cwru_featurizer(key, shaft_te)(X_c)
             for k, model in trained.items():
-                if k[2] in ADABN:
-                    model = adapt_batchnorm(model, X_c)
-                probs = F.softmax(predict_logits(model, X_c, calibrated=False), dim=1).numpy()
+                if k[2] in TENT:
+                    probs = tent_predict(model, X_c, seed=k[1])
+                else:
+                    if k[2] in ADABN:
+                        model = adapt_batchnorm(model, X_c)
+                    probs = F.softmax(predict_logits(model, X_c, calibrated=False), dim=1).numpy()
                 records[k]["test"][name] = score(probs, y_te)
             print(f"  evaluated {name:<16} | macro-F1 " + " ".join(
                 f"{m}={np.mean([records[(r, s, m)]['test'][name]['macro_f1'] for r in regimes for s in seeds]):.1f}"
@@ -369,7 +397,9 @@ def plot(summary, regimes, models, conds):
               "physics": "#059669", "wdcnn": "#a855f7", "rf": "#f59e0b",
               "baseline_lhp": "#1d4ed8", "no_dual": "#84cc16", "kin": "#b45309",
               "resnet2d": "#0f766e", "wdcnn_adabn": "#db2777", "baseline_adabn": "#334155",
-              "baseline_hp_adabn": "#0369a1", "no_residual_adabn": "#991b1b", "physics_adabn": "#065f46"}
+              "baseline_hp_adabn": "#0369a1", "no_residual_adabn": "#991b1b", "physics_adabn": "#065f46",
+              "wdcnn_tent": "#f472b6", "baseline_tent": "#94a3b8", "baseline_hp_tent": "#7dd3fc",
+              "no_residual_tent": "#fca5a5", "physics_tent": "#6ee7b7"}
     fig, axes = plt.subplots(len(regimes), len(NOISE_SPECTRA), figsize=(16, 4.3 * len(regimes)), squeeze=False)
     x_labels = ["clean"] + [f"{s:g}" for s in TEST_SNR_DB]
     for i, regime in enumerate(regimes):
@@ -410,7 +440,8 @@ def write_report(results, summary, regimes, models, conds):
                 f"Contrasts use a paired Wilcoxon signed-rank test over the {n} (fold, seed) pairs, "
                 f"Holm-corrected over all contrasts × conditions within each training regime and contrast "
                 f"family (primary: Q1-Q4; secondary: S1-S3 and tertiary: T1-T2, the added models; "
-                f"adabn: A1-A4, AdaBN on the other batch-norm networks).\n\n"
+                f"adabn: A1-A4, AdaBN on the other batch-norm networks; tent: E1-E5, TENT vs AdaBN; tent-base: "
+                f"E6-E10, TENT vs no adaptation).\n\n"
                 f"**Limitation:** CWRU has one healthy bearing, so Normal windows in train and test come from the "
                 f"same recordings (split by time). The WDCNN-style network follows Table 2 of Zhang et al. "
                 f"(2017) except for the input length (1024 samples); with AdaBN it is a separate model (T2).\n\n")

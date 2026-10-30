@@ -33,12 +33,13 @@ import torch.nn.functional as F
 import matplotlib.pyplot as plt
 
 import config
-from common import set_seed, make_loaders, train_model, predict_logits, adapt_batchnorm, epoch_logger, NOISE_SPECTRA
+from common import (set_seed, make_loaders, train_model, predict_logits, adapt_batchnorm, tent_predict,
+                    epoch_logger, NOISE_SPECTRA)
 from models import Baseline1DCNN, WideKernelCNN, PhysicsAugmentedCalibratedCNN, SpectrogramResNet
 from kinematic_features import kinematic_features, PADERBORN_ORDERS
 from preprocess_paderborn import PROCESSED_DIR, FS
-from run_robustness_study import (REGIMES, METRICS, TEST_SNR_DB, CLASSICAL, ADABN, CONTRASTS, shares_weights,
-                                  test_conditions,
+from run_robustness_study import (REGIMES, METRICS, TEST_SNR_DB, CLASSICAL, ADABN, TENT, BASE, CONTRASTS,
+                                  shares_weights, test_conditions,
                                   impair_fixed, spectral_features, train_rf, score, contrast_rows)
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -77,6 +78,12 @@ MODEL_SPECS = {
     "no_residual_adabn": ("PAC w/o fixed filter + AdaBN",
                           lambda: PhysicsAugmentedCalibratedCNN(1, 3, use_residual_filter=False)),
     "physics_adabn": ("PAC-1DCNN (full) + AdaBN", lambda: PhysicsAugmentedCalibratedCNN(1, 3)),
+    "wdcnn_tent": ("WDCNN-style CNN + TENT", lambda: WideKernelCNN(1, 3, input_length=WINDOW)),
+    "baseline_tent": ("Standard 1D-CNN + TENT", lambda: Baseline1DCNN(1, 3)),
+    "baseline_hp_tent": ("Standard 1D-CNN + fixed filter + TENT", lambda: Baseline1DCNN(1, 3, highpass_input=True)),
+    "no_residual_tent": ("PAC w/o fixed filter + TENT",
+                         lambda: PhysicsAugmentedCalibratedCNN(1, 3, use_residual_filter=False)),
+    "physics_tent": ("PAC-1DCNN (full) + TENT", lambda: PhysicsAugmentedCalibratedCNN(1, 3)),
 }
 
 
@@ -196,7 +203,7 @@ def run_protocol(protocol, seeds, epochs, regimes, model_keys, settings, resume,
                                                                    f"{key} {regime} seed {seed}", epochs))
                 for key in nn_keys:
                     if shares_weights(key, nn_keys):
-                        trained[(regime, seed, key)] = trained[(regime, seed, ADABN[key])]
+                        trained[(regime, seed, key)] = trained[(regime, seed, BASE[key])]
                 n_done += 1
                 eta = (time.time() - t0) / n_done * (n_total - n_done) / 60
                 print(f"  trained {regime} seed {seed} ({n_done}/{n_total}) | ETA {eta:.0f} min", flush=True)
@@ -209,9 +216,12 @@ def run_protocol(protocol, seeds, epochs, regimes, model_keys, settings, resume,
             X_c = X_te if params is None else impair_fixed(X_te, config.BENCHMARK_NOISE_SEED + 1000 * fold_index + ci,
                                                            **params)
             for k, model in trained.items():
-                if k[2] in ADABN:
-                    model = adapt_batchnorm(model, X_c)
-                probs = F.softmax(predict_logits(model, X_c, calibrated=False), dim=1).numpy()
+                if k[2] in TENT:
+                    probs = tent_predict(model, X_c, seed=k[1])
+                else:
+                    if k[2] in ADABN:
+                        model = adapt_batchnorm(model, X_c)
+                    probs = F.softmax(predict_logits(model, X_c, calibrated=False), dim=1).numpy()
                 records[k]["test"][name] = full_score(probs, y_te, meas_te)
             for key in classical:
                 rf_feats[key][name] = featurizer(key, meas_te)(X_c)
@@ -268,7 +278,9 @@ def plot(all_results):
               "physics": "#059669", "wdcnn": "#a855f7", "rf": "#f59e0b",
               "baseline_lhp": "#1d4ed8", "no_dual": "#84cc16", "kin": "#b45309",
               "resnet2d": "#0f766e", "wdcnn_adabn": "#db2777", "baseline_adabn": "#334155",
-              "baseline_hp_adabn": "#0369a1", "no_residual_adabn": "#991b1b", "physics_adabn": "#065f46"}
+              "baseline_hp_adabn": "#0369a1", "no_residual_adabn": "#991b1b", "physics_adabn": "#065f46",
+              "wdcnn_tent": "#f472b6", "baseline_tent": "#94a3b8", "baseline_hp_tent": "#7dd3fc",
+              "no_residual_tent": "#fca5a5", "physics_tent": "#6ee7b7"}
     panels = [(p, reg) for p, (res, _) in all_results.items() for reg in res["header"]["regimes"]]
     fig, axes = plt.subplots(len(panels), len(NOISE_SPECTRA), figsize=(16, 4.2 * len(panels)), squeeze=False)
     x_labels = ["clean"] + [f"{s:g}" for s in TEST_SNR_DB]
@@ -309,7 +321,8 @@ def write_report(all_results):
                 "`drift+spikes` adds only drift and spikes. Paired Wilcoxon signed-rank tests over (fold, seed) "
                 "pairs, Holm-corrected over all contrasts × conditions within each protocol, training regime and "
                 "contrast family (primary: Q1-Q4; secondary: S1-S3 and tertiary: T1-T2, the added models; "
-                "adabn: A1-A4, AdaBN on the other batch-norm networks). "
+                "adabn: A1-A4, AdaBN on the other batch-norm networks; tent: E1-E5, TENT vs AdaBN; "
+                "tent-base: E6-E10, TENT vs no adaptation). "
                 "`meas. acc.` = accuracy per 4-s measurement (mean of window probabilities).\n\n")
         for protocol, (res, models) in all_results.items():
             h = res["header"]
