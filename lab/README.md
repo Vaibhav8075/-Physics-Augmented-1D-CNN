@@ -40,3 +40,19 @@ from `results/` are a reproducibility check, not findings.
 2. On a branch `results/lab-runs` from `feat/lab-experiments`, commit each run's folder separately
    (`results(lab): add the CWRU P2 run`, ...), push, and open a pull request into `main` that lists what ran,
    on which machine, the run times and any failure. The repository owner reviews and merges it.
+
+## Tuning study (planned 30 October 2026)
+
+`paper/review/ANALYSIS_PLAN_2026-10-30_tuning.md` fixes the design before the run. Two runs, side by side, from
+the branch that adds `run_tuning_study.py`:
+
+```bash
+mkdir -p logs
+nohup python run_tuning_study.py --protocols p4 > logs/lab_tuning_p4.log 2>&1 &
+nohup python run_tuning_study.py --protocols p2 > logs/lab_tuning_p2.log 2>&1 &
+```
+
+Results go to `results/tuning/{p2,p4}_metrics.json`. Each network trains 3 selection runs of 30 epochs and two
+final models per fold and seed, roughly six times the network training of one main study per protocol and
+regime; measure the time of the first fold before estimating the rest. When both finish, commit each file
+separately on a branch `results/lab-tuning` and open a pull request into `main`; do not merge it.
