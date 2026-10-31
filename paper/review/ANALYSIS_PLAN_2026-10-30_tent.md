@@ -57,3 +57,22 @@ training regime, protocol and setting, as for the other families:
 TENT close to AdaBN, perhaps slightly better under strong noise, and no clean gain where AdaBN had none,
 because entropy minimisation sharpens the predictions the network already makes and cannot supply what it
 never learned about unseen bearings.
+
+## Outcome (added 31 October 2026, after the run)
+
+Run as planned on the lab workstation from 30 October 19:15 to 31 October 09:03 (`results/lab_tent/`, PR #20),
+sharing the GPU with other work and paused once in between; nothing in the design was changed. Reported in the
+paper, Section VI-I and Table XIII.
+
+- TENT was not significantly better than AdaBN at -5 dB for most networks: never in P4, in 6 of 30 P2 tests and
+  7 of 120 P3 tests, while it was significantly worse in 4, 9 and 77 of them. The first criterion was not met.
+- TENT was significantly better than no adaptation on clean data in 9 of 40 P3 tests (at N09_M07_F10 and
+  N15_M01_F10, by 4.5 to 16.4 points), and in none in P2 or P4. The second criterion was met. As planned, the paper
+  reports this in the main text and qualifies the conclusion: at these settings the networks without adaptation
+  score 21.6 to 31.0% against 30.4% for random guessing, and the best network with TENT reaches 38.9%.
+- TENT was significantly worse than no adaptation on clean data in 9 P3 tests (N09_M07_F10 and N15_M07_F04, by
+  1.3 to 8.9 points), and in further noisy P3 conditions. The third criterion was met and is reported as a failure
+  mode of entropy minimisation.
+
+The expectation was right for P2 and P4. In P3, TENT both raised and lowered clean scores, as AdaBN had done.
+
