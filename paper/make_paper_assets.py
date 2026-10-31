@@ -1223,11 +1223,12 @@ def tent():
     # clean gains over no adaptation: where, and how far above random guessing the best TENT network gets there
     gains = agg[("a2r", "tent-base", "clean")]
     if gains["settings"]:
-        put("tent-a2r-clean-gain-settings", ", ".join(sorted(x.replace("_", r"\_") for x in gains["settings"])))
+        put("tent-a2r-clean-gain-settings", " and ".join(sorted(x.replace("_", r"\_") for x in gains["settings"])))
         put("tent-a2r-clean-gain-best", max(clean_best[("a2r", x)] for x in gains["settings"]))
         base = [v for x in gains["settings"] for v in clean_base[("a2r", x)]]
         put("tent-a2r-clean-gain-base-min", min(base)); put("tent-a2r-clean-gain-base-max", max(base))
     put("tent-a2r-clean-best-max", max(v for (k, _), v in clean_best.items() if k == "a2r"))
+    put("tent-a2r-above-chance", float(NUM["tent-a2r-clean-best-max"]) - float(NUM.get("pu-chance-a2r-f1", "nan")))
 
 
 def write_numbers():
