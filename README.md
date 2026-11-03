@@ -120,7 +120,7 @@ The two protocols of Lessmeier et al. (2016): **P4** real-damage cross-validatio
 
 ### 4. Lab workstation runs (`lab/`)
 
-AdaBN on every batch-norm network and Paderborn at all four operating settings, run on an NVIDIA RTX A4000 (Ubuntu 22.04) as described in [`lab/README.md`](lab/README.md); results in `results/lab/`, summarised in Tables XI and XII and Sections VI-F and VI-G of the paper. The TENT study (`results/lab_tent/`) is in Section VI-I and Table XIII.
+AdaBN on every batch-norm network and Paderborn at all four operating settings, run on an NVIDIA RTX A4000 (Ubuntu 22.04) as described in [`lab/README.md`](lab/README.md); results in `results/lab/`, summarised in Tables XI and XII and Section VI-D of the paper. The TENT study (`results/lab_tent/`) is also in Section VI-D, with Table XIII.
 
 ### 5. Demonstration model (`train_and_evaluate.py`)
 The dashboard and the edge export use models trained on a fixed load split (train 0–1 HP, validate 2 HP, test 3 HP, 0.007″ faults only). This split shares bearings between training and test and is **not** an evaluation of generalisation. On it, the standard CNN reaches 77.6% and PAC-1DCNN 79.0% test accuracy (5 seeds). Both recognise ball faults poorly on this split; the dashboard shows the recall of every class. The earlier component ablation on this split is in [`archive/`](archive/).

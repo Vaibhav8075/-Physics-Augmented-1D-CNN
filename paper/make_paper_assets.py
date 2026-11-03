@@ -509,7 +509,7 @@ def recall_figure(rb):
                            if r["regime"] == "mixed" and r["model"] == m and r["held_out_size"] == size], axis=0)
             ax.bar(np.arange(4) + (i - 2.5) * width, rec, width, color=COLORS[m], label=SHORT[m].replace("$-$", "-"))
         ax.set_xticks(np.arange(4), classes)
-        ax.set_title(f'Held-out defect size {size / 1000:.3f}"')
+        ax.set_title(f"Held-out defect size {size * 0.0254:.2f} mm")  # size is in mils (0.001 in)
         ax.set_ylim(0, 105)
         ax.grid(axis="y", linestyle=":", alpha=0.6)
     axes[0].set_ylabel("Recall (%), clean test data")
