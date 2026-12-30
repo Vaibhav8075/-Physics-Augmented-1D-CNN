@@ -38,8 +38,8 @@ and 11) are typed into `main.tex` by hand and were checked against the published
 Hendriks et al. (2022), including the record numbers typed into `main.tex`, were checked against
 the published PDFs; `references.bib` records which section or table supports each one.
 
-**Review Draft — Venue and Authorship Pending.** `main.tex` prints this banner on every page
-while `\reviewdrafttrue` is set; `check_paper.py --submission` reports it as a problem. The
+**Venue pending.** `main.tex` builds without the review banner (`\reviewdraftfalse`); set
+`\reviewdrafttrue` to print it on every page of a draft. The
 `\documentclass[conference]{IEEEtran}` layout is provisional. Open before submission:
 
 - target venue, its template and page limit (see `check_paper.py` for the current page count;
